@@ -1,0 +1,19 @@
+# Static site: Render uploads the files under staticPublishPath to the CDN.
+# Do NOT put shell commands (e.g. npm run dev) in “Publish directory” in the dashboard; only a path like . or dist.
+# Local preview: npm run dev
+# https://render.com/docs/static-sites
+#
+# buildCommand exports the tracked tree via `git archive` into dist/ rather
+# than publishing the repo checkout directly: a checkout's working copy has
+# a .git/ directory sitting right next to these files, and staticPublishPath
+# previously pointed straight at it (`.`), so the publish step served .git
+# to the internet along with everything else. `git archive` only ever emits
+# tracked files, so dist/ can never contain .git regardless of what's in the
+# working tree.
+services:
+  - type: web
+    name: personal-website
+    runtime: static
+    plan: free
+    buildCommand: "rm -rf dist && mkdir dist && git archive HEAD | tar -x -C dist"
+    staticPublishPath: dist

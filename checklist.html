@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Free one-page backend checklist for teams shipping production backends. No sales call; no email required to access." />
+    <title>Checklist · Victor Ukeh</title>
+    <link rel="icon" href="images/favicon-99.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script src="theme-boot.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="checklist">
+    <canvas id="aurora-canvas" class="aurora-canvas" aria-hidden="true"></canvas>
+    <a class="skip-link" href="#main" data-i18n="nav.skip">Skip to content</a>
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="logo-mark">Victor Ukeh</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Open menu"
+        >
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+        <nav class="nav" id="primary-nav" aria-label="Primary">
+          <a href="index.html" data-i18n="nav.home">Home</a>
+          <!-- <a href="intro.html" data-i18n="nav.video">Intro</a> -->
+          <a href="work.html" data-i18n="nav.work">Work</a>
+          <a href="services.html" data-i18n="nav.services">Services</a>
+          <a href="rates.html" data-i18n="nav.pricing">Pricing</a>
+          <a href="contact.html" class="nav-cta" data-i18n="nav.contact">Contact</a>
+        </nav>
+        <div class="header-tools">
+          <label class="lang-label">
+            <span class="visually-hidden" data-i18n="nav.langAria">Language</span>
+            <select id="lang-select" class="lang-select" aria-label="Language"></select>
+          </label>
+          <button type="button" class="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
+            <span class="theme-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section id="free-checklist" class="chapter chapter--opener" data-mood="craft">
+        <div class="chapter__inner">
+          <figure class="chapter__photo chapter__photo--full reveal reveal-blur">
+            <img
+              src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=70"
+              alt=""
+              loading="eager"
+              decoding="async"
+              width="1600"
+              height="686"
+            />
+          </figure>
+          <span class="chapter__eyebrow reveal">Free resource</span>
+          <h1 class="chapter__title reveal reveal-delay-1" data-i18n="checklist.title">
+            Free one page backend checklist
+          </h1>
+          <p class="chapter__lead reveal reveal-delay-2" data-i18n="checklist.intro">
+            A self serve one page checklist for teams shipping production backends. No sales call, no email required to access.
+          </p>
+          <ol class="checklist-stanzas" role="list">
+            <li class="checklist-stanza reveal reveal-blur" data-i18n="checklist.item1">Idempotency and retries for money movement flows</li>
+            <li class="checklist-stanza reveal reveal-blur reveal-delay-1" data-i18n="checklist.item2">Observability baseline for APIs, jobs, and incidents</li>
+            <li class="checklist-stanza reveal reveal-blur reveal-delay-2" data-i18n="checklist.item3">Fraud and security control checkpoints</li>
+            <li class="checklist-stanza reveal reveal-blur reveal-delay-3" data-i18n="checklist.item4">Release safety checks for migrations and cutovers</li>
+          </ol>
+          <p class="chapter__cta reveal">
+            <a
+              class="btn btn-primary"
+              href="https://www.notion.so/Backend-Production-Readiness-Assessment-3400c0d95e4180c1987ef6ce453a71d3?source=copy_link"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-i18n="checklist.download"
+              >Open checklist in Notion</a>
+          </p>
+          <p class="chapter__back">
+            <a href="services.html" data-i18n="nav.services">← Services</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>© <span id="year"></span> Victor Ukeh</p>
+        <p class="footer-legal">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">·</span>
+          <a href="email-templates.html">Email templates</a>
+          <span aria-hidden="true">·</span>
+          <a href="privacy.html">Privacy Policy</a>
+        </p>
+      </div>
+    </footer>
+
+    <script src="vendor/aurora.js" defer></script>
+    <script src="vendor/ambient.js" defer></script>
+    <script src="i18n.js" defer></script>
+    <script src="i18n.fr-es-de.js" defer></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>

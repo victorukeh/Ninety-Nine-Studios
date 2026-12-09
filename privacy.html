@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="How this website and the automations we build handle data: what is processed, which tools are involved, UK and EU GDPR roles, and how to request deletion." />
+    <title>Privacy &middot; Ninety Nine Studios</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://victorukeh.com/privacy.html" />
+    <meta property="og:title" content="Privacy &middot; Ninety Nine Studios" />
+    <meta property="og:description" content="What data the automations touch, where it goes, and your rights over it." />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Privacy &middot; Ninety Nine Studios" />
+    <meta name="twitter:description" content="What data the automations touch, where it goes, and your rights over it." />
+    <link rel="icon" href="images/favicon-99.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=JetBrains+Mono:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet" />
+    <script src="theme-boot.js"></script>
+    <link rel="stylesheet" href="console.css" />
+    <link rel="stylesheet" href="graphics.css" />
+    <link rel="stylesheet" href="redesign.css" />
+  </head>  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
+
+    <header class="site-head">
+      <div class="head-in">
+        <a href="index.html" class="brand"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Ninety Nine Studios</span></a>
+        <nav class="nav" id="primary-nav" data-open="false" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <div class="nav__menu">
+            <button
+              type="button"
+              class="nav__menu-btn"
+              id="industries-btn"
+              aria-expanded="false"
+              aria-controls="industries-menu"
+            >
+              Industries
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <ul class="nav__drop" id="industries-menu" role="list" hidden>
+              <li><a href="real-estate.html">Real estate</a></li>
+              <li><a href="clinics.html">Clinics &amp; dentists</a></li>
+              <li><a href="ecommerce.html">E-commerce</a></li>
+              <li><a href="accounting.html">Accounting</a></li>
+              <li><a href="law.html">Law firms</a></li>
+              <li><a href="software.html">Software &amp; startups</a></li>
+            </ul>
+          </div>
+          <a href="services.html">How it works</a>
+          <a href="rates.html">Pricing</a>
+          <a href="work.html">Track record</a>
+          <a href="contact.html" class="nav__cta" data-booking>Book a call</a>
+        </nav>
+        <div class="head-tools">
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+          >
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4" />
+            </svg>
+            <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="icon-btn nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            aria-label="Open menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="plate plate--open">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Privacy</span>
+            <span class="plate__rail-note">Last updated: 9 December 2026.</span>
+          </div>
+          <div class="plate__body">
+            <h1 class="h1 rv">Privacy.</h1>
+            <p class="lede rv">
+              This covers two separate things: this website, and the automations
+              we build for clients. They are governed differently, so they are
+              written separately below.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- part one: this website --------------------------------------- -->
+      <section class="plate plate--lit">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Part one</span>
+            <span class="plate__rail-note">This website.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">This website.</h2>
+            <div class="prose rv">
+              <h3 class="h4">Who is responsible</h3>
+              <p>
+                This website is operated by Ninety Nine Studios, the data
+                controller for it. For any privacy request, write to
+                <a href="mailto:victor@victorukeh.com">victor@victorukeh.com</a>.
+              </p>
+
+              <h3 class="h4">What is collected</h3>
+              <p>
+                The site is informational and sets no advertising or analytics
+                cookies. Data is processed when you choose to:
+              </p>
+              <ul>
+                <li>
+                  Send a brief through the form on the contact page, which passes
+                  your name, email, business type and message to us.
+                </li>
+                <li>
+                  Book a call through the embedded Calendly calendar, which
+                  collects your name, email and chosen time under Calendly&rsquo;s
+                  own privacy policy.
+                </li>
+                <li>
+                  Email us, or follow a link out to LinkedIn, GitHub or Google
+                  Drive, each of which has its own policy.
+                </li>
+              </ul>
+
+              <h3 class="h4">Local storage</h3>
+              <p>
+                Two functional preferences are stored on your device, not on any
+                server: <code>ukeh-portfolio-theme</code> for your light or dark
+                choice, and <code>ukeh-portfolio-locale</code> for language.
+                Clearing your browser storage removes both.
+              </p>
+
+              <h3 class="h4">Legal basis</h3>
+              <ul>
+                <li>Legitimate interest, for operating and securing the site.</li>
+                <li>Pre-contractual communication, when you contact us about work.</li>
+              </ul>
+
+              <h3 class="h4">Third parties involved in the site</h3>
+              <p>
+                Google Fonts, Calendly, and the form provider handling contact
+                submissions. Each processes data under its own privacy policy.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- part two: the automations ------------------------------------- -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Part two</span>
+            <span class="plate__rail-note">The automations we build for clients.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">The automations we build.</h2>
+            <div class="prose rv">
+              <h3 class="h4">Our role, and yours</h3>
+              <p>
+                When we build and run automations for your business, <b>you are
+                the data controller and we are a data processor</b> acting on
+                your documented instructions. Under UK and EU GDPR that means we
+                process personal data only for the purposes you set, and we
+                provide a written <b>data processing agreement on request</b>,
+                before any build starts if you want it that way. Clinics and law
+                firms should ask for it as a matter of course.
+              </p>
+
+              <h3 class="h4">What the automations touch</h3>
+              <p>
+                It depends entirely on what you ask for, and the principle is
+                always the minimum needed to do the job. In practice this is
+                usually:
+              </p>
+              <ul>
+                <li>
+                  Contact details for the people your automation communicates
+                  with: name, email, phone number.
+                </li>
+                <li>
+                  The content of those messages, such as an enquiry, a booking,
+                  or a support question.
+                </li>
+                <li>
+                  Appointment times, order numbers, document names and similar
+                  operational records.
+                </li>
+                <li>
+                  Documents your clients upload, where the automation exists to
+                  collect them.
+                </li>
+              </ul>
+              <p>
+                Special category data, including clinical notes and privileged
+                legal material, is kept out of automations wherever the job can
+                be done without it. Where it genuinely cannot be, that is agreed
+                explicitly in writing beforehand, not assumed.
+              </p>
+
+              <h3 class="h4">Where it is stored, and which tools see it</h3>
+              <p>
+                Data lives in <b>your own accounts</b>: your inbox, your CRM,
+                your document storage, your booking system. We do not host
+                client data on our own infrastructure. Automations pass data
+                through
+                third-party tools, and which ones depends on the build. Common
+                ones are:
+              </p>
+              <ul>
+                <li><b>Make or Zapier</b> &mdash; moving data between your tools.</li>
+                <li><b>OpenAI or Anthropic</b> &mdash; generating replies, where an automation writes text. Configured with training switched off and the shortest retention the provider allows.</li>
+                <li><b>Twilio or the WhatsApp Business API</b> &mdash; sending SMS and WhatsApp messages.</li>
+                <li><b>Your existing systems</b> &mdash; Gmail or Outlook, your CRM, Shopify, Xero, Clio and so on.</li>
+              </ul>
+              <p>
+                Before a build starts you get the actual list for your
+                automation, including where each provider stores data and
+                whether it leaves the UK or EU. If a provider is unacceptable to
+                you, we will find another or tell you plainly that there is not
+                one.
+              </p>
+
+              <h3 class="h4">Access and credentials</h3>
+              <p>
+                Accounts are created in your name and you hold the ownership.
+                Our access is scoped to what the work needs and is revocable by
+                you at any moment. Credentials are held in a secrets manager,
+                never in a spreadsheet, a document or a chat message. When an
+                engagement ends, our access is removed within five business days
+                and you keep everything.
+              </p>
+
+              <h3 class="h4">How long data is kept</h3>
+              <p>
+                Automations hold operational data only as long as the process
+                needs it, and the retention period is agreed with you per build:
+                typically days for message logs, and your own existing policy for
+                anything written into your systems. Logs kept for diagnosing
+                failures are limited to what is needed and deleted on a rolling
+                basis.
+              </p>
+
+              <h3 class="h4">Deletion and data subject requests</h3>
+              <p>
+                If one of your customers exercises their rights, tell us and we
+                will locate and delete or export their data from anything we
+                built, at no charge, within the statutory deadline. The data
+                processing agreement commits us to this in writing, along with
+                notifying you promptly of any personal data breach so you can
+                meet your own reporting duties.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- your rights ---------------------------------------------------- -->
+      <section class="plate plate--lit">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Your rights</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">Your rights, and how to use them.</h2>
+            <div class="prose rv">
+              <p>
+                In the UK, EU and comparable jurisdictions you may request
+                access, correction, deletion, restriction, portability, or object
+                to processing. Write to
+                <a href="mailto:victor@victorukeh.com">victor@victorukeh.com</a>
+                and we will respond within one month, usually sooner.
+              </p>
+              <p>
+                You may also complain to your local data protection authority. In
+                the UK that is the Information Commissioner&rsquo;s Office.
+              </p>
+            </div>
+            <div class="btn-row rv">
+              <a class="btn btn--ghost magnetic" href="index.html">Back to home</a>
+              <a class="btn btn--ghost magnetic" href="mailto:victor@victorukeh.com">Ask about the DPA</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="foot-in">
+        <p>&copy; <span data-year>2026</span> Ninety Nine Studios &middot; business automation</p>
+        <ul class="foot-links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="real-estate.html">Real estate</a></li>
+          <li><a href="clinics.html">Clinics &amp; dentists</a></li>
+          <li><a href="ecommerce.html">E-commerce</a></li>
+          <li><a href="accounting.html">Accounting</a></li>
+          <li><a href="law.html">Law firms</a></li>
+          <li><a href="software.html">Software &amp; startups</a></li>
+          <li><a href="services.html">How it works</a></li>
+          <li><a href="rates.html">Pricing</a></li>
+          <li><a href="work.html">Track record</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="https://linkedin.com/in/victor-ukeh" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/victorukeh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="console.js" defer></script>
+    <script src="graphics.js" defer></script>
+  </body>
+</html>

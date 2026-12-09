@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Built your app with AI? We check auth, database rules, payments and secrets, then fix what breaks. Written report back in two days."
+    />
+    <title>Audit for Lovable, Cursor and Replit Apps | Fix Before Launch</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://victorukeh.com/ai-built-app-audit.html" />
+    <meta property="og:title" content="Your AI-built app works. Is it safe to put real users on it?" />
+    <meta
+      property="og:description"
+      content="Auth, database rules, exposed keys, and payment handling, checked and ranked by what each one will cost you."
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Your AI-built app works. Is it safe to put real users on it?" />
+    <meta
+      name="twitter:description"
+      content="Auth, database rules, exposed keys, and payment handling, checked and ranked by what each one will cost you."
+    />
+    <link rel="icon" href="images/favicon-99.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=JetBrains+Mono:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <script src="theme-boot.js"></script>
+    <link rel="stylesheet" href="console.css" />
+    <link rel="stylesheet" href="graphics.css" />
+    <link rel="stylesheet" href="redesign.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "serviceType": "AI-Built App Audit (Code Health Check)",
+        "provider": {
+          "@type": "Organization",
+          "name": "Ninety Nine Studios",
+          "url": "https://victorukeh.com"
+        },
+        "areaServed": ["US", "GB"],
+        "description": "Audit of auth, database access rules, exposed secrets and payment handling for apps built with Lovable, Cursor, Replit or Bolt, delivered as a written report in two days.",
+        "offers": {
+          "@type": "Offer",
+          "priceCurrency": "USD",
+          "price": "249"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
+
+    <header class="site-head">
+      <div class="head-in">
+        <a href="index.html" class="brand"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Ninety Nine Studios</span></a>
+        <nav class="nav" id="primary-nav" data-open="false" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="software.html">Software</a>
+          <a href="rates.html">Pricing</a>
+          <a href="work.html">Track record</a>
+          <a href="contact.html" class="nav__cta">Book a call</a>
+        </nav>
+        <div class="head-tools">
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+          >
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4" />
+            </svg>
+            <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="icon-btn nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            aria-label="Open menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="plate plate--open">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">AI-built app audit</span>
+            <span class="plate__rail-note">Lovable, Cursor, Replit, Bolt or similar.</span>
+          </div>
+          <div class="plate__body">
+            <h1 class="h1 rv">Your AI-built app works. Is it safe to put real users on it?</h1>
+            <p class="lede rv">
+              AI tools get you to a working demo fast. The problems appear with
+              real users, real data and real money: exposed keys, database
+              tables without row-level security, unsigned webhooks, and logic
+              that breaks when a user double-clicks.
+            </p>
+            <div class="btn-row rv">
+              <a class="btn btn--signal magnetic" data-booking href="contact.html">Book the Health Check</a>
+              <a class="btn btn--ghost magnetic" href="rates.html">See pricing</a>
+            </div>
+            <ul class="hero__tools" role="list">
+              <li>Lovable</li>
+              <li>Cursor</li>
+              <li>Replit</li>
+              <li>v0</li>
+              <li>Bolt</li>
+              <li>Claude Code</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- what we check -------------------------------------------------- -->
+      <section class="plate plate--lit">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">What we check</span>
+          </div>
+          <div class="plate__body">
+            <ul class="scope-grid rv" role="list">
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Auth and sessions</span>
+                <p class="scope-card__text">Authentication, roles and session handling.</p>
+              </li>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Database access rules</span>
+                <p class="scope-card__text">Row-level security (for example Supabase RLS), and whether it is actually on.</p>
+              </li>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Exposed secrets</span>
+                <p class="scope-card__text">API keys and secrets that shipped in the client bundle.</p>
+              </li>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Payments and webhooks</span>
+                <p class="scope-card__text">Whether a retried webhook can charge or fulfil twice.</p>
+              </li>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Deployment settings</span>
+                <p class="scope-card__text">Error handling and rate limiting on the routes that matter.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- what you get -------------------------------------------------- -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">What you get</span>
+          </div>
+          <div class="plate__body">
+            <ol class="ladder rv" role="list">
+              <li class="rung rung--lead">
+                <div class="rung__name">
+                  <h3 class="h4">Code Health Check</h3>
+                  <span class="rung__when">Start here</span>
+                </div>
+                <p class="rung__desc">
+                  A written report, ranked by severity. Your codebase stays
+                  yours &mdash; no rewrite from scratch.
+                  <b>Credited in full toward a Rescue Sprint if you start one
+                  within 60 days.</b>
+                </p>
+                <p class="rung__price">
+                  <span class="rung__amount">Fixed fee</span>
+                  <span class="rung__unit">back in two days</span>
+                </p>
+              </li>
+              <li class="rung">
+                <div class="rung__name">
+                  <h3 class="h4">Rescue Sprint</h3>
+                  <span class="rung__when">Optional, fixed scope</span>
+                </div>
+                <p class="rung__desc">Quoted from the report, in your own repo.</p>
+                <p class="rung__price">
+                  <span class="rung__amount">Fixed price</span>
+                  <span class="rung__unit">1&ndash;2 weeks</span>
+                </p>
+              </li>
+            </ol>
+            <div class="btn-row rv">
+              <a class="btn btn--ghost magnetic" href="rates.html">See pricing and response times</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Related</span>
+          </div>
+          <div class="plate__body">
+            <div class="prose rv">
+              <p>
+                Taking real payment volume? See the
+                <a href="payments-reliability-audit.html">payments reliability audit</a>.
+                Raising, or want an investor-grade report? See the
+                <a href="startup-code-audit.html">startup code audit</a>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Next</span>
+          </div>
+          <div class="plate__body">
+            <div class="cta-plate rv">
+              <h2 class="h2">About to put real users on it?</h2>
+              <p class="lede">
+                Send the repo link and we will tell you on a call what we
+                would look at first.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn--signal magnetic" data-booking href="contact.html">Book the Health Check</a>
+                <a class="btn btn--ghost magnetic" href="rates.html">See pricing first</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="foot-in">
+        <p>&copy; <span data-year>2026</span> Ninety Nine Studios &middot; business automation</p>
+        <ul class="foot-links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="work.html">Track record</a></li>
+          <li><a href="rates.html">Pricing</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="https://github.com/victorukeh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="console.js" defer></script>
+    <script src="graphics.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Ninety Nine Studios automates the work your team repeats and takes 30% out of what it costs to run: lead replies, support, bookings, reminders and reporting." />
+    <title>Ninety Nine Studios &middot; Automations that do the work your team repeats</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://victorukeh.com/" />
+    <meta property="og:title" content="Cut the cost of the work your team repeats by 30%" />
+    <meta property="og:description" content="We find the repetitive work costing you money, build the automations that handle it, and keep them running." />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cut the cost of the work your team repeats by 30%" />
+    <meta name="twitter:description" content="We find the repetitive work costing you money, build the automations that handle it, and keep them running." />
+    <link rel="icon" href="images/favicon-99.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=JetBrains+Mono:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet" />
+    <script src="theme-boot.js"></script>
+    <link rel="stylesheet" href="console.css" />
+    <link rel="stylesheet" href="graphics.css" />
+    <link rel="stylesheet" href="redesign.css" />
+  </head>  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="progress" aria-hidden="true"></div>
+
+    <header class="site-head">
+      <div class="head-in">
+        <a href="index.html" class="brand"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Ninety Nine Studios</span></a>
+        <nav class="nav" id="primary-nav" data-open="false" aria-label="Primary">
+          <a href="index.html" aria-current="page">Home</a>
+          <div class="nav__menu">
+            <button
+              type="button"
+              class="nav__menu-btn"
+              id="industries-btn"
+              aria-expanded="false"
+              aria-controls="industries-menu"
+            >
+              Industries
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <ul class="nav__drop" id="industries-menu" role="list" hidden>
+              <li><a href="real-estate.html">Real estate</a></li>
+              <li><a href="clinics.html">Clinics &amp; dentists</a></li>
+              <li><a href="ecommerce.html">E-commerce</a></li>
+              <li><a href="accounting.html">Accounting</a></li>
+              <li><a href="law.html">Law firms</a></li>
+              <li><a href="software.html">Software &amp; startups</a></li>
+            </ul>
+          </div>
+          <a href="services.html">How it works</a>
+          <a href="rates.html">Pricing</a>
+          <a href="work.html">Track record</a>
+          <a href="contact.html" class="nav__cta" data-booking>Book a call</a>
+        </nav>
+        <div class="head-tools">
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="Switch to dark theme"
+          >
+            <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4" />
+            </svg>
+            <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="icon-btn nav-toggle"
+            id="nav-toggle"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            aria-label="Open menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ---- hero -------------------------------------------------------- -->
+      <section class="hero hero--plain hero--globe">
+        <div class="sigfield" aria-hidden="true">
+          <canvas class="sigfield__canvas"></canvas>
+        </div>
+        <div class="hero-in hero-in--globe">
+          <div class="hero__copy">
+            <a class="status status--link" href="rates.html#founding">
+              Three founding spots open
+            </a>
+            <h1 class="h1 hero__h1 rv">
+              The work your team repeats,
+              <span class="accent">30% cheaper.</span>
+            </h1>
+            <p class="hero__lede rv">
+              We find the repetitive work your team is doing by hand, build the
+              automations that handle it, and keep them running. The target on
+              every engagement is 30% off what that work costs you today.
+            </p>
+            <div class="btn-row rv">
+              <a class="btn btn--signal magnetic" data-booking href="contact.html">
+                Book a free 30-minute call
+              </a>
+              <a class="btn btn--ghost magnetic" href="rates.html">See pricing</a>
+            </div>
+          </div>
+
+          <!-- The globe is decoration with a point: it says who we work with.
+               Everything it conveys is also written in the note underneath, so
+               nothing is lost if the canvas never paints. -->
+          <div class="globe-panel rv">
+            <div class="globe" data-globe>
+              <canvas
+                class="globe__canvas"
+                role="img"
+                aria-label="A globe marking the six countries we currently take clients in: the United States, Canada, the United Kingdom, Ireland, the United Arab Emirates and New Zealand."
+              ></canvas>
+              <div class="globe__hits"></div>
+            </div>
+            <div class="globe__card" hidden>
+              <span class="globe__card-name"></span>
+              <p class="globe__card-note"></p>
+            </div>
+            <p class="note">
+              <b>Currently open to new clients</b> in the United States, Canada,
+              the United Kingdom, Ireland, the United Arab Emirates and New
+              Zealand.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- what we do (video) ------------------------------------------ -->
+      <!-- The frame below is empty on purpose. To go live, drop the YouTube
+           video id into data-yt and the player replaces the placeholder:
+           <div class="video-frame" data-yt="dQw4w9WgXcQ"> -->
+      <section class="plate" id="watch">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Watch</span>
+            <span class="plate__rail-note">Two minutes, no slides.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">What we do, in two minutes.</h2>
+            <p class="lede rv">
+              A short walkthrough of how the work actually goes: what we look at
+              first, what gets automated, and what it saves you.
+            </p>
+            <div class="video-frame rv" data-yt>
+              <p class="video-frame__placeholder">Video coming soon</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- sound familiar? --------------------------------------------- -->
+      <section class="plate plate--lit">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Sound familiar?</span>
+            <span class="plate__rail-note">Pick the one closest to your week.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">The work nobody chose to do.</h2>
+            <p class="lede rv">
+              None of it is in anybody&rsquo;s job description, and it is usually
+              the cheapest thing in the business to fix.
+            </p>
+            <ul class="scope-grid rv" role="list">
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Leads wait hours for a reply</span>
+                <p class="scope-card__text">An enquiry arrives at 7pm and sits until morning. By then they have contacted two competitors, and one of them answered.</p>
+              </li>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Your team answers the same questions</span>
+                <p class="scope-card__text">Prices, opening hours, where the order is. The same answer, typed out again, several times a day.</p>
+              </li>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Someone copies data between tools</span>
+                <p class="scope-card__text">Out of the inbox, into the spreadsheet, into the CRM. Every week, by hand, and wrong often enough to matter.</p>
+              </li>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Things fall through the cracks</span>
+                <p class="scope-card__text">When somebody is busy or off sick, the follow-up that would have closed the deal is the one that does not happen.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- what we do --------------------------------------------------- -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">What we do</span>
+            <span class="plate__rail-note">Three parts, and you get all three.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">Fast, then automatic, then looked after.</h2>
+            <ul class="scope-grid rv" role="list">
+              <li class="scope-card sheen">
+                <span class="scope-card__label">1 &middot; Live in two weeks</span>
+                <p class="scope-card__text">
+                  Your first automation runs in 14 days or less, not after a
+                  three-month discovery phase.
+                </p>
+              </li>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">2 &middot; Work that runs itself</span>
+                <p class="scope-card__text">
+                  Replies, follow-ups, bookings, reminders, reports and data entry
+                  happen on their own, in the tools you already use.
+                </p>
+              </li>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">3 &middot; Peace of mind</span>
+                <p class="scope-card__text">
+                  Monitoring, fixes and improvements every month, so nothing
+                  breaks quietly and you never hear about it from a customer.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- who we work with --------------------------------------------- -->
+      <section class="plate plate--lit">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Who we work with</span>
+            <span class="plate__rail-note">Same method, different week.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">Pick the one that looks like your business.</h2>
+            <ul class="scope-grid rv" role="list">
+              <li>
+                <a class="scope-card sheen" href="real-estate.html">
+                  <span class="scope-card__label">Real estate</span>
+                  <p class="scope-card__text">Enquiries answered in seconds, follow-ups that do not stop, viewings booked without phone tag.</p>
+                </a>
+              </li>
+              <li>
+                <a class="scope-card sheen" href="clinics.html">
+                  <span class="scope-card__label">Clinics &amp; dentists</span>
+                  <p class="scope-card__text">Reminders that cut no-shows, recall that runs itself, and a front desk that can breathe.</p>
+                </a>
+              </li>
+              <li>
+                <a class="scope-card sheen" href="ecommerce.html">
+                  <span class="scope-card__label">E-commerce</span>
+                  <p class="scope-card__text">&ldquo;Where is my order&rdquo; answered automatically, returns processed, carts followed up.</p>
+                </a>
+              </li>
+              <li>
+                <a class="scope-card sheen" href="accounting.html">
+                  <span class="scope-card__label">Accounting firms</span>
+                  <p class="scope-card__text">Client documents collected and chased without a single email written by hand.</p>
+                </a>
+              </li>
+              <li>
+                <a class="scope-card sheen" href="law.html">
+                  <span class="scope-card__label">Law firms</span>
+                  <p class="scope-card__text">Intake captured once, documents gathered securely, consultations booked and reminded.</p>
+                </a>
+              </li>
+              <li>
+                <a class="scope-card sheen" href="software.html">
+                  <span class="scope-card__label">Software &amp; startups</span>
+                  <p class="scope-card__text">AI-built apps audited and repaired before real users find the cracks.</p>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- why it holds ------------------------------------------------ -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Reliability</span>
+            <span class="plate__rail-note">Production systems, not slide decks.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">Why our automations don&rsquo;t break.</h2>
+            <p class="lede rv">
+              Most automations fail quietly: a step stops working and nobody
+              notices until a customer complains.
+            </p>
+            <dl class="metrics rv">
+              <div class="metric sheen">
+                <dt class="metric__v tick" data-tick="10" data-tick-prefix="~" data-tick-suffix="M / mo">~10M / mo</dt>
+                <dd class="metric__b">
+                  <span class="metric__l">Payments handled, nobody charged twice</span>
+                  <span class="metric__d">
+                    Built at Moniepoint, one of Africa&rsquo;s largest fintechs,
+                    where a duplicate charge was a reportable incident. That is
+                    the standard your automations are built to.
+                  </span>
+                </dd>
+              </div>
+              <div class="metric sheen">
+                <dt class="metric__v tick" data-tick="1" data-tick-prefix="~" data-tick-suffix="M / day">~1M / day</dt>
+                <dd class="metric__b">
+                  <span class="metric__l">Automatic tasks a day, running unattended</span>
+                  <span class="metric__d">
+                    Unattended, because every failure raised an alert instead
+                    of going silent. Same principle on your lead replies and
+                    reminders.
+                  </span>
+                </dd>
+              </div>
+            </dl>
+            <div class="btn-row rv">
+              <a class="btn btn--ghost magnetic" href="work.html">The full track record</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- audit / build / run ----------------------------------------- -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">How it works</span>
+            <span class="plate__rail-note">Three steps. You can stop after any of them.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">Audit, build, run.</h2>
+            <ol class="steps rv" role="list">
+              <li>
+                <h3 class="h4">Free call, 30 minutes</h3>
+                <p>
+                  You tell us what is eating your team&rsquo;s time. We tell you
+                  whether automation helps, and which part to start with.
+                </p>
+              </li>
+              <li>
+                <h3 class="h4">Automation Audit &middot; back in two days</h3>
+                <p>
+                  A written plan: your three biggest wins, what each one costs you
+                  today, and where the 30% comes from. Credited in full toward
+                  your build.
+                </p>
+              </li>
+              <li>
+                <h3 class="h4">Build &middot; live in 7 to 14 days</h3>
+                <p>
+                  We set it up, test it against written acceptance criteria, and
+                  train your team. Fixed scope, fixed price.
+                </p>
+              </li>
+              <li>
+                <h3 class="h4">Run &middot; monthly</h3>
+                <p>
+                  Monitored, fixed when something upstream changes, improved as
+                  you grow. Cancel with 14 days&rsquo; notice.
+                </p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- questions --------------------------------------------------- -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Questions</span>
+            <span class="plate__rail-note">The ones that actually come up on the call.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">Before you book.</h2>
+            <div class="faq rv">
+              <details>
+                <summary>Where does the 30% actually come from?</summary>
+                <p class="faq__a">Hours your team spends on work a system can do, leads that went cold waiting for a reply, no-shows, and mistakes made copying data by hand. The audit puts a number against each one before you commit to anything.</p>
+              </details>
+              <details>
+                <summary>Do we need technical knowledge?</summary>
+                <p class="faq__a">No. Describe the problem in your own words. Every build ships with a plain-English guide, and we train whoever on your team will live with it.</p>
+              </details>
+              <details>
+                <summary>Will it work with the tools we already use?</summary>
+                <p class="faq__a">Usually. Gmail and Outlook, WhatsApp, your CRM, your booking system, Shopify, spreadsheets, and most things with an API. If something on your list will not connect, you hear it on the free call.</p>
+              </details>
+              <details>
+                <summary>What if it breaks?</summary>
+                <p class="faq__a">On a monthly plan we are monitoring it, so we usually know before you do, and the fix is included. Without a plan, every build is guaranteed for 30 days.</p>
+              </details>
+              <details>
+                <summary>Who owns the system?</summary>
+                <p class="faq__a">You do. Every account, login and document is in your name from day one. Nothing runs on our infrastructure and nothing is locked to us.</p>
+              </details>
+              <details>
+                <summary>You are not in our country. How does that work?</summary>
+                <p class="faq__a">Remotely, and deliberately: video calls, shared access to your tools, written updates. We cover UK and European hours, with mornings overlapping the US.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- cta --------------------------------------------------------- -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Next</span>
+          </div>
+          <div class="plate__body">
+            <div class="cta-plate rv">
+              <h2 class="h2">Not sure what to automate first?</h2>
+              <p class="lede">
+                Almost nobody is. Bring one task your team repeats and you will
+                leave the call knowing what it costs you and what removing it is
+                worth.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn--signal" data-booking href="contact.html">Book a call</a>
+                <a class="btn btn--ghost" data-email-brief="Automation brief" href="contact.html">
+                  Email us instead
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-foot">
+      <div class="foot-in">
+        <p>&copy; <span data-year>2026</span> Ninety Nine Studios &middot; business automation</p>
+        <ul class="foot-links" role="list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="real-estate.html">Real estate</a></li>
+          <li><a href="clinics.html">Clinics &amp; dentists</a></li>
+          <li><a href="ecommerce.html">E-commerce</a></li>
+          <li><a href="accounting.html">Accounting</a></li>
+          <li><a href="law.html">Law firms</a></li>
+          <li><a href="software.html">Software &amp; startups</a></li>
+          <li><a href="services.html">How it works</a></li>
+          <li><a href="rates.html">Pricing</a></li>
+          <li><a href="work.html">Track record</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="https://linkedin.com/in/victor-ukeh" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/victorukeh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script src="console.js" defer></script>
+    <script src="vendor/signal-field.js" defer></script>
+    <script src="vendor/world-110m.js" defer></script>
+    <script src="vendor/globe.js" defer></script>
+    <script src="graphics.js" defer></script>
+  </body>
+</html>
