@@ -306,6 +306,27 @@ a { color: var(--signal); }
 .label { color: var(--rd-ink-dim); font-family: var(--font-body); font-size: .72rem; letter-spacing: .08em; }
 
 .scope-grid { gap: .85rem; }
+
+/* The tools strip on the industry pages. Plain names rather than logos, so
+   nothing here depends on another company's brand guidelines. */
+.tools-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tools-strip li {
+  color: var(--rd-ink-mid);
+  font-family: var(--font-body);
+  font-size: .86rem;
+  letter-spacing: -.01em;
+  padding: .45rem .85rem;
+  border: 1px solid var(--rd-hair-2);
+  border-radius: 999px;
+  background: var(--rd-tint);
+}
 .scope-card {
   min-height: 220px;
   padding: 1.5rem;
