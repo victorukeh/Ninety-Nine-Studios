@@ -37,7 +37,7 @@
 /* The homepage's own surface + ink ramp. Defined here so the light values stay
    exactly what they were, and so dark mode has somewhere to hook in. */
 :root {
-  --logo-99: url("images/logo-99.svg");
+  --logo-grid: url("images/logo-grid.svg");
   --rd-surface: #ffffff;
   --rd-surface-2: #f5f5f7;
   --rd-surface-grad: linear-gradient(145deg, #fff, #fafafd);
@@ -69,7 +69,7 @@
 }
 
 :root[data-theme="dark"] {
-  --logo-99: url("images/logo-99-dark.svg");
+  --logo-grid: url("images/logo-grid-dark.svg");
   --rd-surface: #141a21;
   --rd-surface-2: #10161c;
   --rd-surface-grad: linear-gradient(145deg, #171e26, #121920);
@@ -129,18 +129,18 @@ a { color: var(--signal); }
   align-items: center;
   gap: .55rem;
 }
-/* The 99 mark. Swapped for a lighter cut in dark mode, where the deep green
-   would otherwise disappear into the header. */
+/* The grid mark. Swapped for a lighter cut in dark mode, where the near-black
+   squares would otherwise disappear into the header. */
 .brand__mark {
   flex: none;
-  width: 1.74rem;
-  height: 1.4rem;
-  background: var(--logo-99) center / contain no-repeat;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--logo-grid) center / contain no-repeat;
 }
 .brand__name { white-space: nowrap; }
 @media (max-width: 420px) {
   .brand__name { display: none; }
-  .brand__mark { width: 2.05rem; height: 1.65rem; }
+  .brand__mark { width: 1.75rem; height: 1.75rem; }
 }
 .brand__role {
   color: var(--slate);
