@@ -377,4 +377,23 @@
       preview.style.top = (e.clientY - rect.top) + "px";
     });
   }
+
+  /* ---- video wells --------------------------------------------------------- */
+
+  /* A frame with a YouTube id in data-yt gets a player; an empty data-yt keeps
+     its placeholder, so the section can ship before the video does. */
+  $$(".video-frame[data-yt]").forEach(function (frame) {
+    var id = (frame.getAttribute("data-yt") || "").trim();
+    if (!id || frame.querySelector("iframe")) return;
+    var iframe = document.createElement("iframe");
+    iframe.src =
+      "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?rel=0";
+    iframe.title = frame.getAttribute("data-title") || "Video";
+    iframe.loading = "lazy";
+    iframe.allow =
+      "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+    frame.innerHTML = "";
+    frame.appendChild(iframe);
+  });
 })();
