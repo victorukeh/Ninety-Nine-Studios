@@ -1,5 +1,5 @@
 /* =============================================================================
-   Behaviour for victorukeh.com — business automation pages.
+   Behaviour for ninetyninestudios.com — business automation and software pages.
    Loaded INSTEAD of script.js / i18n.js. No dependencies.
    ============================================================================= */
 (function () {
@@ -25,7 +25,7 @@
      --------------------------------------------------------------------------- */
   var BOOKING_URL = "https://calendly.com/victorukeh/30min";
 
-  var EMAIL = "victor@victorukeh.com";
+  var EMAIL = "hello@ninetyninestudios.com";
 
   var root = document.documentElement;
   var $ = function (sel, scope) { return (scope || document).querySelector(sel); };

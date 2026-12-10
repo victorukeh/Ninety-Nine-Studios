@@ -2469,6 +2469,24 @@ table.matrix .is-pick {
   min-width: 0;
 }
 
+/* The fourth card on an industry page is the software option rather than
+   another automation, so it carries a kicker and a quieter number. */
+.build__kicker {
+  display: block;
+  margin: 0 0 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate-dim, var(--slate));
+}
+
+.build__step--software .build__num {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--slate);
+}
+
 .build__title {
   margin: 0 0 0.4rem;
   font-family: var(--font-display);

@@ -30,27 +30,26 @@
   /* ---- the places ---------------------------------------------------------- */
 
   var HOME = {
-    id: "ng", name: "Lagos", lat: 6.52, lon: 3.38, base: true,
+    id: "ng", name: "Nigeria", lat: 6.52, lon: 3.38, base: true,
     note: "Where I work from. UTC+1, so I am online through your working day rather than catching up on it overnight."
   };
 
   /* ISO A3 codes of the countries I take clients in (1) and home (2). These
      are picked out in the accent colour; everything else is quiet land. */
-  var LIT = { USA: 1, CAN: 1, GBR: 1, IRL: 1, ARE: 1, NZL: 1, NGA: 2 };
+  var LIT = { USA: 1, CAN: 1, GBR: 1, IRL: 1, DEU: 1, FRA: 1, NLD: 1, BEL: 1,
+              ESP: 1, PRT: 1, ITA: 1, POL: 1, SWE: 1, DNK: 1, NGA: 2 };
 
   var PLACES = [
     { id: "us", name: "United States", lat: 39.0, lon: -98.0,
-      note: "My mornings are your morning. Most calls land before noon Eastern." },
+      note: "Our mornings are your morning. Most calls land before noon Eastern." },
     { id: "ca", name: "Canada", lat: 56.0, lon: -106.0,
       note: "Same working overlap as the US, same published prices in USD." },
     { id: "uk", name: "United Kingdom", lat: 54.0, lon: -2.5,
-      note: "One hour behind me, so the whole working day overlaps. Priced in GBP if you prefer." },
+      note: "One hour behind us, so the whole working day overlaps. Priced in GBP if you prefer." },
     { id: "ie", name: "Ireland", lat: 53.4, lon: -8.0,
       note: "Full working-day overlap, and GDPR handled the way Irish clients expect." },
-    { id: "ae", name: "United Arab Emirates", lat: 24.0, lon: 54.0,
-      note: "Three hours ahead. Your afternoon is my midday, which is the easiest overlap I have." },
-    { id: "nz", name: "New Zealand", lat: -41.0, lon: 174.0,
-      note: "The hard one, honestly. Your evening is my morning, so we agree fixed call slots up front." },
+    { id: "eu", name: "Europe", lat: 50.0, lon: 9.5,
+      note: "An hour or two either side of us, so the whole working day overlaps. GDPR handled the way European clients expect." },
     HOME
   ];
 
