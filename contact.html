@@ -3,17 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Book a free 30-minute call about what's slowing your team down. UK, Europe and US clients, online during your working day." />
-    <title>Book a call &middot; Constant Grid</title>
+    <meta name="description" content="Tell us where work gets stuck. Request an Operations Audit and we'll assess whether workflow engineering, automation, or systems integration can help." />
+    <title>Request an Operations Audit &middot; Constant Grid</title>
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://constantgrid.com/contact.html" />
-    <meta property="og:title" content="Book a call &middot; Constant Grid" />
-    <meta property="og:description" content="Thirty minutes, no charge. Bring a task your team repeats every week." />
+    <link rel="canonical" href="https://constantgrid.com/contact.html" />
+    <meta property="og:title" content="Tell us where work gets stuck." />
+    <meta property="og:description" content="Describe the process your team struggles with. We'll assess whether workflow engineering, automation, or systems integration can help." />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Book a call &middot; Constant Grid" />
-    <meta name="twitter:description" content="Thirty minutes, no charge. Bring a task your team repeats every week." />
+    <meta name="twitter:title" content="Tell us where work gets stuck." />
+    <meta name="twitter:description" content="Describe the process your team struggles with. We'll assess whether workflow engineering, automation, or systems integration can help." />
     <link rel="icon" href="images/favicon-grid.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,6 +32,7 @@
         <a href="index.html" class="brand"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Constant Grid</span></a>
         <nav class="nav" id="primary-nav" data-open="false" aria-label="Primary">
           <a href="index.html">Home</a>
+          <a href="services.html">Capabilities</a>
           <div class="nav__menu">
             <button
               type="button"
@@ -39,25 +41,25 @@
               aria-expanded="false"
               aria-controls="industries-menu"
             >
-              Industries
+              Solutions
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                 <path d="M6 9l6 6 6-6" />
               </svg>
             </button>
             <ul class="nav__drop" id="industries-menu" role="list" hidden>
+              <li><a href="accounting.html">Accounting</a></li>
               <li><a href="real-estate.html">Real estate</a></li>
               <li><a href="clinics.html">Clinics &amp; dentists</a></li>
               <li><a href="ecommerce.html">E-commerce</a></li>
-              <li><a href="accounting.html">Accounting</a></li>
               <li><a href="law.html">Law firms</a></li>
-              <li><a href="services.html#custom-software">Custom software</a></li>
+              <li><a href="services.html#custom-operations-software">Custom software</a></li>
               <li><a href="software.html">Code rescue &amp; audits</a></li>
             </ul>
           </div>
-          <a href="services.html">How it works</a>
+          <a href="work.html">Engineering Experience</a>
           <a href="rates.html">Pricing</a>
-          <a href="work.html">Track record</a>
-          <a href="contact.html" class="nav__cta" data-booking aria-current="page">Book a call</a>
+          <a href="contact.html" aria-current="page">Contact</a>
+          <a href="contact.html" class="nav__cta" data-booking>Book an Operations Audit</a>
         </nav>
         <div class="head-tools">
           <button
@@ -98,13 +100,13 @@
             <span class="plate__rail-note">Two routes. Both reach the people who do the work.</span>
           </div>
           <div class="plate__body">
-            <h1 class="h1 rv">Tell us what&rsquo;s eating your team&rsquo;s time.</h1>
+            <h1 class="h1 rv">Tell us where work gets stuck.</h1>
             <p class="lede rv">
-              Thirty minutes, no charge, no slide deck. Bring a task your team
-              repeats every week, or a tool that is holding you back, and you
-              will leave knowing what it costs you now and what fixing it would
-              take. We reply within one business day. If something we manage has
-              stopped, put URGENT in the subject line for a same-day reply.
+              Describe the process your team struggles with. We&rsquo;ll assess
+              whether workflow engineering, automation, or systems integration
+              can help. We reply within one business day. If something we
+              manage has stopped, put URGENT in the subject line for a
+              same-day reply.
             </p>
             <ul class="routes rv" role="list">
               <li>
@@ -119,9 +121,9 @@
               <li>
                 <a class="route sheen" href="#brief-section">
                   <span class="route__k">Rather write</span>
-                  <span class="route__t">Send a brief</span>
+                  <span class="route__t">Request an Operations Audit</span>
                   <span class="route__d">
-                    A few lines about what is happening. Every one is read and
+                    A few details about what is happening. Every one is read and
                     answered.
                   </span>
                 </a>
@@ -172,37 +174,66 @@
               novalidate
             >
               <label class="field">
-                <span>Your name</span>
+                <span>Name</span>
                 <input id="name" name="name" type="text" autocomplete="name" required />
               </label>
               <label class="field">
-                <span>Email</span>
+                <span>Business email</span>
                 <input id="email" name="email" type="email" autocomplete="email" required />
               </label>
               <label class="field">
-                <span>What kind of business</span>
-                <select id="sector" name="sector">
+                <span>Company</span>
+                <input id="company" name="company" type="text" autocomplete="organization" required />
+              </label>
+              <label class="field">
+                <span>Website</span>
+                <input id="website" name="website" type="text" autocomplete="url" placeholder="yourcompany.com" />
+              </label>
+              <label class="field">
+                <span>Industry</span>
+                <select id="industry" name="industry">
+                    <option>Accounting</option>
+                    <option>Professional services</option>
                     <option>Real estate</option>
-                    <option>Clinic or dental practice</option>
+                    <option>Healthcare administration</option>
                     <option>E-commerce</option>
-                    <option>Accounting firm</option>
-                    <option>Law firm</option>
-                    <option>Software or startup</option>
-                    <option>Something else</option>
+                    <option>Software and technology</option>
+                    <option>Other</option>
                 </select>
               </label>
               <label class="field">
-                <span>What takes up your team&rsquo;s time, or what do you need built?</span>
+                <span>Number of employees</span>
+                <input id="employees" name="employees" type="text" placeholder="e.g. 1-10, 11-50, 51-200" />
+              </label>
+              <label class="field">
+                <span>Current software and tools</span>
+                <input id="tools" name="tools" type="text" placeholder="e.g. QuickBooks, Gmail, a spreadsheet" />
+              </label>
+              <label class="field">
+                <span>What workflow do you want to improve?</span>
                 <textarea
-                  id="brief"
-                  name="brief"
-                  rows="8"
+                  id="workflow"
+                  name="workflow"
+                  rows="6"
                   required
-                  placeholder="The job your team repeats every week, roughly how often it happens, and which tools it involves."
+                  placeholder="The process your team repeats, and which tools it involves."
+                ></textarea>
+              </label>
+              <label class="field">
+                <span>How frequently does this happen?</span>
+                <input id="frequency" name="frequency" type="text" placeholder="e.g. daily, weekly, every engagement" />
+              </label>
+              <label class="field">
+                <span>Additional context</span>
+                <textarea
+                  id="context"
+                  name="context"
+                  rows="4"
+                  placeholder="Anything else worth knowing before the call."
                 ></textarea>
               </label>
               <div class="btn-row">
-                <button type="submit" class="btn btn--signal magnetic">Send the brief</button>
+                <button type="submit" class="btn btn--signal magnetic">Request an Operations Audit</button>
                 <a class="btn btn--ghost magnetic" href="#booking">Book a call instead</a>
               </div>
               <p class="note" data-form-note="hosted" hidden>
@@ -258,7 +289,7 @@
               <li>
                 <a class="route sheen" href="work.html">
                   <span class="route__k">Proof</span>
-                  <span class="route__t">Track record</span>
+                  <span class="route__t">Engineering Experience</span>
                   <span class="route__d">The production numbers, and what we check before anything goes live.</span>
                 </a>
               </li>
@@ -270,7 +301,7 @@
 
     <footer class="site-foot">
       <div class="foot-in">
-        <p>&copy; <span data-year>2026</span> Constant Grid &middot; business automation and software</p>
+        <p>&copy; <span data-year>2026</span> Constant Grid &middot; operations engineering and workflow automation</p>
         <ul class="foot-links" role="list">
           <li><a href="index.html">Home</a></li>
           <li><a href="real-estate.html">Real estate</a></li>
@@ -278,11 +309,11 @@
           <li><a href="ecommerce.html">E-commerce</a></li>
           <li><a href="accounting.html">Accounting</a></li>
           <li><a href="law.html">Law firms</a></li>
-          <li><a href="services.html#custom-software">Custom software</a></li>
+          <li><a href="services.html#custom-operations-software">Custom software</a></li>
           <li><a href="software.html">Code rescue &amp; audits</a></li>
-          <li><a href="services.html">How it works</a></li>
+          <li><a href="services.html">Capabilities</a></li>
           <li><a href="rates.html">Pricing</a></li>
-          <li><a href="work.html">Track record</a></li>
+          <li><a href="work.html">Engineering Experience</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li><a href="https://linkedin.com/in/victor-ukeh" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           <li><a href="https://github.com/victorukeh" target="_blank" rel="noopener noreferrer">GitHub</a></li>

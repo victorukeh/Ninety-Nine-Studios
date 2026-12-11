@@ -277,22 +277,30 @@
           var el = $("#" + id);
           return el ? el.value.trim() : "";
         };
-        var brief = get("brief");
-        if (!brief) {
-          var el = $("#brief");
+        var workflow = get("workflow");
+        if (!workflow) {
+          var el = $("#workflow");
           if (el) el.focus();
           return;
         }
         var body = [
           "Name: " + get("name"),
-          "Email: " + get("email"),
-          "Business type: " + get("sector"),
+          "Business email: " + get("email"),
+          "Company: " + get("company"),
+          "Website: " + get("website"),
+          "Industry: " + get("industry"),
+          "Number of employees: " + get("employees"),
+          "Current software and tools: " + get("tools"),
+          "How frequently this happens: " + get("frequency"),
           "",
-          "What takes up the team's time:",
-          brief,
+          "Workflow to improve:",
+          workflow,
+          "",
+          "Additional context:",
+          get("context"),
           ""
         ].join("\n");
-        window.location.href = mailto("Automation brief", body);
+        window.location.href = mailto("Operations audit request", body);
       });
     }
 
