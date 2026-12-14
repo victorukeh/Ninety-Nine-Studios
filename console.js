@@ -25,7 +25,7 @@
      --------------------------------------------------------------------------- */
   var BOOKING_URL = "https://calendly.com/victorukeh/30min";
 
-  var EMAIL = "hello@constantgrid.com";
+  var EMAIL = "victorukeh@constantgrid.com";
 
   var root = document.documentElement;
   var $ = function (sel, scope) { return (scope || document).querySelector(sel); };
@@ -211,7 +211,7 @@
       });
     });
 
-    setCurrency("USD");
+    setCurrency("GBP");
   }
 
   /* ---- booking embed -------------------------------------------------------

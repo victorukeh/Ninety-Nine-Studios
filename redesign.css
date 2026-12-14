@@ -379,6 +379,20 @@ a { color: var(--signal); }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary { color: var(--rd-ink); font-size: 1rem; font-weight: 620; padding: 1.25rem 2rem 1.25rem 0; }
 .faq__a { color: var(--rd-ink-soft); max-width: 66ch; }
+.founder { display: flex; align-items: center; gap: clamp(1.5rem, 4vw, 3rem); }
+.founder__photo {
+  flex: none;
+  width: clamp(96px, 14vw, 140px);
+  height: clamp(96px, 14vw, 140px);
+  border-radius: 999px;
+  background: var(--rd-surface-2);
+  border: 1px solid var(--line);
+}
+.founder__text .lede { max-width: 56ch; }
+.founder__text .btn { margin-top: .9rem; }
+@media (max-width: 36rem) {
+  .founder { flex-direction: column; align-items: flex-start; }
+}
 .cta-plate { padding: clamp(1.6rem, 5vw, 3.5rem); }
 .cta-plate .h2 { max-width: 14ch; }
 .site-foot { background: var(--rd-surface-2); border-top: 1px solid var(--line); }
