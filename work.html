@@ -3,18 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="The engineering experience behind Constant Grid, technology partner for UK and Irish accounting firms: backend, distributed systems and reliability engineering from production fintech." />
-    <title>Engineering Experience &middot; Constant Grid</title>
+    <meta name="description" content="Demos of three-way reconciliation and payouts with a ledger, from the engineering behind Constant Grid." />
+    <title>Work &middot; Constant Grid</title>
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://constantgrid.com/work.html" />
     <link rel="canonical" href="https://constantgrid.com/work.html" />
-    <meta property="og:title" content="Engineering Experience &middot; Constant Grid" />
-    <meta property="og:description" content="The production record behind the work, and what we check before anything goes live." />
-    <meta property="og:locale" content="en_GB" />
-    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="Work &middot; Constant Grid" />
+    <meta property="og:description" content="Demos: three-way reconciliation, and payouts with a ledger." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Engineering Experience &middot; Constant Grid" />
-    <meta name="twitter:description" content="The production record behind the work, and what we check before anything goes live." />
+    <meta name="twitter:title" content="Work &middot; Constant Grid" />
+    <meta name="twitter:description" content="Demos: three-way reconciliation, and payouts with a ledger." />
     <link rel="icon" href="images/favicon-grid.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,41 +27,24 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="progress" aria-hidden="true"></div>
 
+    <div class="announce-bar">
+      <p class="announce-bar__in">
+        <span class="announce-bar__tag">Limited</span>
+        Free Reconciliation Health Check for the first 3 founding clients this quarter &middot;
+        <a data-booking href="contact.html">Claim a slot</a>
+      </p>
+    </div>
     <header class="site-head">
       <div class="head-in">
         <a href="index.html" class="brand"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Constant Grid</span></a>
         <nav class="nav" id="primary-nav" data-open="false" aria-label="Primary">
           <a href="index.html">Home</a>
-          <a href="services.html">Capabilities</a>
-          <div class="nav__menu">
-            <button
-              type="button"
-              class="nav__menu-btn"
-              id="industries-btn"
-              aria-expanded="false"
-              aria-controls="industries-menu"
-            >
-              Solutions
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" />
-              </svg>
-            </button>
-            <ul class="nav__drop" id="industries-menu" role="list" hidden>
-              <li><a href="accounting.html">Accounting</a></li>
-              <!-- Paused for now, not removed: re-enable once we have UK case studies for these verticals.
-              <li><a href="real-estate.html">Real estate</a></li>
-              <li><a href="clinics.html">Clinics &amp; dentists</a></li>
-              <li><a href="ecommerce.html">E-commerce</a></li>
-              <li><a href="law.html">Law firms</a></li>
-              -->
-              <li><a href="services.html#custom-operations-software">Custom software</a></li>
-              <li><a href="software.html">Code rescue &amp; audits</a></li>
-            </ul>
-          </div>
-          <a href="work.html" aria-current="page">Engineering Experience</a>
+          <a href="services.html">Services</a>
+          <a href="work.html" aria-current="page">Work</a>
           <a href="rates.html">Pricing</a>
+          <a href="about.html">About</a>
           <a href="contact.html">Contact</a>
-          <a href="contact.html" class="nav__cta" data-booking>Book a Practice Audit</a>
+          <a href="contact.html" class="nav__cta" data-booking>Book a Reconciliation Health Check</a>
         </nav>
         <div class="head-tools">
           <button
@@ -98,87 +81,84 @@
       <section class="plate plate--open">
         <div class="plate-in">
           <div class="plate__rail">
-            <span class="plate__idx">Engineering Experience</span>
-            <span class="plate__rail-note">Production systems, named projects, no invented case studies.</span>
+            <span class="plate__idx">Work</span>
+            <span class="plate__rail-note">Selected engineering experience and examples.</span>
           </div>
           <div class="plate__body">
-            <h1 class="h1 rv">The engineering behind the workflows.</h1>
+            <h1 class="h1 rv">Work.</h1>
             <div class="prose rv">
               <p>
                 <strong>Constant Grid is new, and there are no client
-                testimonials or case studies for it yet.</strong> We won&rsquo;t
-                borrow quotes or logos from elsewhere to fill that gap, and we
+                case studies for it yet.</strong> We won&rsquo;t borrow
+                quotes or logos from elsewhere to fill that gap, and we
                 won&rsquo;t publish results from projects built under a
                 previous employer as if they were Constant Grid client work.
               </p>
               <p>
-                What stands behind it is five years of making backends survive
-                things: money moving, data that cannot be lost, and systems that
-                wake somebody at 3am when they fail. That is the engineering
-                record below, and the reason what we build notices its own
-                failures instead of going quiet.
+                What stands behind it is years of making money-moving
+                backends survive real production load: settlements that
+                cannot drift, duplicate charges that cannot happen, and
+                systems that alert somebody when they fail instead of going
+                quiet.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ---- numbers ----------------------------------------------------- -->
+      <!-- ---- named work ---------------------------------------------------- -->
       <section class="plate plate--lit">
         <div class="plate-in">
           <div class="plate__rail">
-            <span class="plate__idx">Numbers</span>
-            <span class="plate__rail-note">From production systems, and why each one matters to you.</span>
+            <span class="plate__idx">Demos</span>
+            <span class="plate__rail-note">Problem &rarr; what we built &rarr; result.</span>
           </div>
           <div class="plate__body">
-            <h2 class="h2 rv">Four figures, and what they mean for a small business.</h2>
-            <dl class="metrics rv">
-              <div class="metric sheen">
-                <dt class="metric__v tick" data-tick="10" data-tick-prefix="~" data-tick-suffix="M / mo">~10M / mo</dt>
-                <dd class="metric__b">
-                  <span class="metric__l">Payments a month, with no customer charged twice</span>
-                  <span class="metric__d">
-                    Roughly ten million payments a month, with nobody
-                    double-charged. The mechanism that guarantees that is the one
-                    that stops your reminder going out four times to the same
-                    person.
-                  </span>
-                </dd>
-              </div>
-              <div class="metric sheen">
-                <dt class="metric__v tick" data-tick="1" data-tick-prefix="~" data-tick-suffix="M / day">~1M / day</dt>
-                <dd class="metric__b">
-                  <span class="metric__l">Automatic tasks a day, running without anyone watching</span>
-                  <span class="metric__d">
-                    About a million jobs a day, unattended, because every
-                    failure raised an alert rather than disappearing. That is
-                    what you are buying in an automation that does not quietly
-                    stop.
-                  </span>
-                </dd>
-              </div>
-              <div class="metric sheen">
-                <dt class="metric__v tick" data-tick="250" data-tick-prefix="&lt;" data-tick-suffix="ms">&lt;250ms</dt>
-                <dd class="metric__b">
-                  <span class="metric__l">Response times held as the system grew</span>
-                  <span class="metric__d">
-                    Held as volume multiplied. The difference between a lead
-                    answered in seconds and one answered eventually.
-                  </span>
-                </dd>
-              </div>
-              <div class="metric sheen">
-                <dt class="metric__v">0</dt>
-                <dd class="metric__b">
-                  <span class="metric__l">Fraud cases on the products we ran</span>
-                  <span class="metric__d">
-                    Security as a build requirement, not an audit to survive
-                    later. For you: customer data that does not end up somewhere
-                    you never agreed to.
-                  </span>
-                </dd>
-              </div>
-            </dl>
+            <h2 class="h2 rv">Two demos.</h2>
+            <div class="work-list-wrap rv">
+              <ul class="work-list" role="list">
+                <li class="work-row">
+                  <div class="work-row__top">
+                    <span class="work-row__idx">01</span>
+                    <h3 class="work-row__title">Demo: three-way reconciliation<span class="work-row__dot">.</span></h3>
+                    <span class="work-row__meta">
+                      <span class="work-row__tag">Demo</span>
+                    </span>
+                  </div>
+                  <div class="work-row__bottom">
+                    <p class="work-row__desc">
+                      <b>Problem:</b> a payout, a ledger entry and a bank line
+                      for the same transaction, living in three places, never
+                      checked against each other. <b>What we built:</b> a
+                      sample dataset of Stripe payouts, a ledger export and a
+                      bank CSV, matched automatically. <b>Result:</b> every
+                      exception surfaced with its reason, instead of a
+                      spreadsheet nobody has time to check.
+                    </p>
+                  </div>
+                </li>
+                <li class="work-row">
+                  <div class="work-row__top">
+                    <span class="work-row__idx">02</span>
+                    <h3 class="work-row__title">Demo: payouts with a ledger<span class="work-row__dot">.</span></h3>
+                    <span class="work-row__meta">
+                      <span class="work-row__tag">Demo</span>
+                    </span>
+                  </div>
+                  <div class="work-row__bottom">
+                    <p class="work-row__desc">
+                      <b>Problem:</b> a marketplace paying sellers, where
+                      fees, refunds and reversals have to balance to zero,
+                      not approximately. <b>What we built:</b> a double-entry
+                      ledger underneath the payout flow. <b>Result:</b> every
+                      payout traceable back to the fees and reversals that
+                      produced it, balancing to zero every time.
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <p class="note rv">Real client case studies will be added here as soon as we have them.</p>
           </div>
         </div>
       </section>
@@ -193,8 +173,9 @@
           <div class="plate__body">
             <h2 class="h2 rv">What we check before anything goes live.</h2>
             <p class="lede rv">
-              In this order, because this is the order in which the damage gets
-              expensive. Nothing reaches your customers until all six are true.
+              In this order, because this is the order in which the damage
+              gets expensive. Nothing reaches your ledger until all six are
+              true.
             </p>
             <ol class="track rv" role="list">
               <li>
@@ -202,25 +183,31 @@
                 <div class="track__what">
                   <span class="track__role">It is tested with real examples</span>
                   <p class="track__detail">
-                    Not a demo with made-up data. Your real enquiries and customers, run through it before it goes near anyone.
+                    Not a demo with made-up data. Your real settlements and
+                    statements, run through it before it goes near anything
+                    that matters.
                   </p>
                 </div>
               </li>
               <li>
                 <span class="track__when">Then</span>
                 <div class="track__what">
-                  <span class="track__role">Failures alert us, not your customer</span>
+                  <span class="track__role">Failures alert us, not your finance team</span>
                   <p class="track__detail">
-                    Every step reports whether it worked, and when one stops the alert reaches us. Finding out from an angry customer is a solved problem almost nobody has solved.
+                    Every job reports whether it worked, and when one stops
+                    the alert reaches us. Finding out from a missing
+                    settlement at month-end is a solved problem almost
+                    nobody has solved.
                   </p>
                 </div>
               </li>
               <li>
                 <span class="track__when">Then</span>
                 <div class="track__what">
-                  <span class="track__role">Nothing is ever sent twice</span>
+                  <span class="track__role">Nothing is ever matched twice</span>
                   <p class="track__detail">
-                    The same reminder going out four times is how automation loses trust in a single afternoon. The discipline that stopped payment systems double-charging, applied to your messages.
+                    The same discipline that stopped payment systems
+                    double-charging, applied to your reconciliation.
                   </p>
                 </div>
               </li>
@@ -229,7 +216,9 @@
                 <div class="track__what">
                   <span class="track__role">Your data stays where it belongs</span>
                   <p class="track__detail">
-                    It holds the minimum it needs, credentials live in a secrets manager rather than a spreadsheet, and you are told plainly which third-party tools see what.
+                    No card numbers stored. Credentials live in a secrets
+                    manager rather than a spreadsheet, and you&rsquo;re told
+                    plainly which third-party tools see what.
                   </p>
                 </div>
               </li>
@@ -238,7 +227,9 @@
                 <div class="track__what">
                   <span class="track__role">There is a manual fallback</span>
                   <p class="track__detail">
-                    If the automation is down, the work still has to happen. Every build has a documented way for a person to step in without anything being lost.
+                    If the automation is down, the reconciliation still has
+                    to happen. Every build has a documented way for a person
+                    to step in without anything being lost.
                   </p>
                 </div>
               </li>
@@ -247,7 +238,8 @@
                 <div class="track__what">
                   <span class="track__role">You get a written guide</span>
                   <p class="track__detail">
-                    In plain English: what it does, how to pause it, what to check first, and what to hand to whoever comes next. Nobody should be hostage to who built it.
+                    In plain English: what it does, how to pause it, what to
+                    check first, and what to hand to whoever comes next.
                   </p>
                 </div>
               </li>
@@ -256,149 +248,20 @@
         </div>
       </section>
 
-      <!-- ---- named work ---------------------------------------------------- -->
-      <!--
       <section class="plate plate--lit">
-        <div class="plate-in">
-          <div class="plate__rail">
-            <span class="plate__idx">Named work</span>
-            <span class="plate__rail-note">Real projects, built end to end.</span>
-          </div>
-          <div class="plate__body">
-            <h2 class="h2 rv">Shipped, by name.</h2>
-            <div class="work-list-wrap rv">
-              <ul class="work-list" role="list">
-                <li class="work-row" data-images="images/work-soldout.jpg,images/work-soldout-2.jpg">
-                  <div class="work-row__top">
-                    <span class="work-row__idx">Project /01</span>
-                    <h3 class="work-row__title">SoldOut<span class="work-row__dot">.</span></h3>
-                    <span class="work-row__meta">
-                      <span class="work-row__tag">Ticketing &middot; Events</span>
-                      <span class="work-row__arrow" aria-hidden="true">&#8599;</span>
-                    </span>
-                  </div>
-                  <div class="work-row__bottom">
-                    <p class="work-row__desc">
-                      A ticketing and check-in system, run live at a real
-                      festival: attendees bought and were scanned in, organisers
-                      ran the back office. A live event does not forgive a system
-                      that drops a record.
-                    </p>
-                    <div class="work-row__links">
-                      <a href="https://otakon.soldouthq.com/" target="_blank" rel="noopener noreferrer">Event site &#8599;</a>
-                      <a href="https://fullhouse-admin.vercel.app/" target="_blank" rel="noopener noreferrer">Admin &#8599;</a>
-                    </div>
-                  </div>
-                </li>
-                <li class="work-row" data-images="images/work-moniepoint-target-savings.jpg,images/work-moniepoint-target-savings-2.jpg" data-fit="contain">
-                  <div class="work-row__top">
-                    <span class="work-row__idx">Project /02</span>
-                    <h3 class="work-row__title">Target Savings<span class="work-row__dot">.</span></h3>
-                    <span class="work-row__meta">
-                      <span class="work-row__tag">Backend &middot; Moniepoint</span>
-                      <span class="work-row__arrow" aria-hidden="true">&#8599;</span>
-                    </span>
-                  </div>
-                  <div class="work-row__bottom">
-                    <p class="work-row__desc">
-                      A goal-based savings product, built on the payment-event
-                      backend behind the numbers above. Automatic contributions
-                      taken on a schedule, reconciled, and correct every time.
-                    </p>
-                  </div>
-                </li>
-                <li class="work-row">
-                  <div class="work-row__top">
-                    <span class="work-row__idx">Project /03</span>
-                    <h3 class="work-row__title">Daily Community Savings<span class="work-row__dot">.</span></h3>
-                    <span class="work-row__meta">
-                      <span class="work-row__tag">Backend &middot; Moniepoint</span>
-                      <span class="work-row__arrow" aria-hidden="true">&#8599;</span>
-                    </span>
-                  </div>
-                  <div class="work-row__bottom">
-                    <p class="work-row__desc">
-                      Group savings for everyday savers: recurring contributions,
-                      shared targets, and the reconciliation that keeps every
-                      member&rsquo;s balance correct without anyone checking it
-                      by hand.
-                    </p>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-      -->
-
-      <!-- ---- the track ----------------------------------------------------- -->
-      <!--
-      <section class="plate plate--lit">
-        <div class="plate-in">
-          <div class="plate__rail">
-            <span class="plate__idx">The track</span>
-            <span class="plate__rail-note">The history behind the company.</span>
-          </div>
-          <div class="plate__body">
-            <h2 class="h2 rv">Where that came from.</h2>
-            <ol class="track rv" role="list">
-              <li>
-                <span class="track__when">Jun 2024 &ndash; Nov 2026</span>
-                <div class="track__what">
-                  <span class="track__role">Moniepoint &middot; core savings and cash management</span>
-                  <p class="track__detail">
-                    Backend engineering on the Target Savings product at one of Africa's largest fintechs, built in Java and Kafka: event-driven savings on payment events, with idempotency and reconciliation treated as requirements from the start rather than bolted on after the first incident. Alongside it, backend services for high-volume cash-movement workflows.
-                  </p>
-                </div>
-              </li>
-              <li>
-                <span class="track__when">Jan 2023 &ndash; Jun 2024</span>
-                <div class="track__what">
-                  <span class="track__role">Cargle &middot; agent-to-store matching and logistics dispatch</span>
-                  <p class="track__detail">
-                    The core matching platform, built as fault-tolerant microservices holding sub-300ms latency on &#8358;100M of daily transaction volume, plus a dispatch system running above a 90% completion rate and multi-cloud cost and security work across AWS, GCP and DigitalOcean. Logistics is where you learn what happens when an automated handoff silently fails and a real van goes to the wrong place.
-                  </p>
-                </div>
-              </li>
-              <li>
-                <span class="track__when">Mar 2022 &ndash; Dec 2022</span>
-                <div class="track__what">
-                  <span class="track__role">IX Note Service &middot; wallet, GIS and analytics</span>
-                  <p class="track__detail">
-                    A GIS navigation system for government organisations answering in under 500ms over large geospatial datasets, an analytics framework serving ten thousand concurrent users, and security work on the PXN wallet app.
-                  </p>
-                </div>
-              </li>
-              <li>
-                <span class="track__when">Aug 2021 &ndash; Mar 2022</span>
-                <div class="track__what">
-                  <span class="track__role">Industrial Training Fund &middot; board meeting software</span>
-                  <p class="track__detail">
-                    Internal software for a federal agency, where audit trails stopped being optional and &ldquo;it worked when I tested it&rdquo; stopped being an acceptable sentence.
-                  </p>
-                </div>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </section>
-      -->
-
-      <section class="plate">
         <div class="plate-in">
           <div class="plate__rail">
             <span class="plate__idx">Next</span>
           </div>
           <div class="plate__body">
             <div class="cta-plate rv">
-              <h2 class="h2">Start with the small thing.</h2>
+              <h2 class="h2">Start with the Health Check.</h2>
               <p class="lede">
-                The free call and the audit exist for exactly that: you see how
-                we think and what we find before anything bigger is on the table.
+                One week, read-only, fixed price. You see how we think and
+                exactly what we find before anything bigger is on the table.
               </p>
               <div class="btn-row">
-                <a class="btn btn--signal magnetic" data-booking href="contact.html">Book a Practice Audit</a>
+                <a class="btn btn--signal magnetic" data-booking href="contact.html">Book a Reconciliation Health Check</a>
                 <a class="btn btn--ghost magnetic" href="rates.html">See pricing</a>
               </div>
             </div>
@@ -409,21 +272,16 @@
 
     <footer class="site-foot">
       <div class="foot-in">
-        <p>&copy; <span data-year>2026</span> Constant Grid &middot; technology partner for UK and Irish accounting firms</p>
+        <p>&copy; <span data-year>2026</span> Constant Grid &middot; Payments engineering for companies that move money &middot; Lagos &middot; Serving the US, UK and EU</p>
         <ul class="foot-links" role="list">
-          <li><a href="index.html">Home</a></li>
+          <!-- Paused for now, not removed: accounting-firm positioning retired in favor of fintech reconciliation. Redirects to /services.
           <li><a href="accounting.html">Accounting</a></li>
-          <!-- Paused for now, not removed: re-enable once we have UK case studies for these verticals.
-          <li><a href="real-estate.html">Real estate</a></li>
-          <li><a href="clinics.html">Clinics &amp; dentists</a></li>
-          <li><a href="ecommerce.html">E-commerce</a></li>
-          <li><a href="law.html">Law firms</a></li>
           -->
-          <li><a href="services.html#custom-operations-software">Custom software</a></li>
-          <li><a href="software.html">Code rescue &amp; audits</a></li>
-          <li><a href="services.html">Capabilities</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="work.html">Work</a></li>
           <li><a href="rates.html">Pricing</a></li>
-          <li><a href="work.html">Engineering Experience</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a href="security.html">Security</a></li>
           <li><a href="index.html#faq">FAQ</a></li>
           <li><a href="contact.html">Contact</a></li>

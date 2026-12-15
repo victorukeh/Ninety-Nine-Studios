@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/accounting.html", "destination": "/services.html", "permanent": true },
+    { "source": "/software.html", "destination": "/services.html", "permanent": true }
+  ]
+}

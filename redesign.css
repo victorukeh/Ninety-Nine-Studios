@@ -113,6 +113,42 @@ a { color: var(--signal); }
 ::selection { background: rgba(154, 89, 3, .16); }
 :focus-visible { outline: 3px solid rgba(154, 89, 3, .5); outline-offset: 3px; }
 
+.announce-bar {
+  background: var(--signal);
+  color: var(--on-signal);
+}
+.announce-bar__in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem .6rem;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding: .55rem clamp(1.1rem, 4vw, 3rem);
+  font-family: var(--font-body);
+  font-size: .82rem;
+  letter-spacing: -.01em;
+  text-align: center;
+}
+.announce-bar__tag {
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, .22);
+  border-radius: 999px;
+  padding: .2rem .55rem;
+}
+.announce-bar a {
+  color: var(--on-signal);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.announce-bar a:hover { opacity: .85; }
+
 .site-head {
   background: var(--rd-head);
   border-bottom: 1px solid var(--rd-head-line);

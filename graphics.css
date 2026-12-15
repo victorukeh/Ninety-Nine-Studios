@@ -298,8 +298,11 @@
   fill: var(--slate);
 }
 
-/* The three nodes the copy calls out as the failure points. */
-.dg-node--risk rect {
+/* The three nodes the copy calls out as the failure points.
+   Selector needs the extra .dg-node to outweigh redesign.css's
+   ".dg-node rect" on specificity, since that rule loads after this
+   one and would otherwise win the tie. */
+.dg-node.dg-node--risk rect {
   stroke: var(--signal-edge);
   fill: var(--signal-wash);
 }

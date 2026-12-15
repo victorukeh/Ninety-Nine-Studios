@@ -3,18 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="How Constant Grid protects client data for UK and Irish accounting firms: UK GDPR compliance, data processing agreements, access control, and what happens when an engagement ends." />
+    <meta name="description" content="How Constant Grid protects your data: read-only access for the Health Check, no card numbers stored, NDA by default, and what happens when an engagement ends." />
     <title>Security &amp; Data Protection &middot; Constant Grid</title>
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://constantgrid.com/security.html" />
     <link rel="canonical" href="https://constantgrid.com/security.html" />
     <meta property="og:title" content="Security &amp; data protection &middot; Constant Grid" />
-    <meta property="og:description" content="Accounting firms hold sensitive client data. Here's exactly how we protect it." />
-    <meta property="og:locale" content="en_GB" />
-    <meta property="og:locale:alternate" content="en_IE" />
+    <meta property="og:description" content="Fintechs move sensitive financial data. Here's exactly how we protect it." />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Security &amp; data protection &middot; Constant Grid" />
-    <meta name="twitter:description" content="Accounting firms hold sensitive client data. Here's exactly how we protect it." />
+    <meta name="twitter:description" content="Fintechs move sensitive financial data. Here's exactly how we protect it." />
     <link rel="icon" href="images/favicon-grid.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,41 +27,24 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="progress" aria-hidden="true"></div>
 
+    <div class="announce-bar">
+      <p class="announce-bar__in">
+        <span class="announce-bar__tag">Limited</span>
+        Free Reconciliation Health Check for the first 3 founding clients this quarter &middot;
+        <a data-booking href="contact.html">Claim a slot</a>
+      </p>
+    </div>
     <header class="site-head">
       <div class="head-in">
         <a href="index.html" class="brand"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Constant Grid</span></a>
         <nav class="nav" id="primary-nav" data-open="false" aria-label="Primary">
           <a href="index.html">Home</a>
-          <a href="services.html">Capabilities</a>
-          <div class="nav__menu">
-            <button
-              type="button"
-              class="nav__menu-btn"
-              id="industries-btn"
-              aria-expanded="false"
-              aria-controls="industries-menu"
-            >
-              Solutions
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path d="M6 9l6 6 6-6" />
-              </svg>
-            </button>
-            <ul class="nav__drop" id="industries-menu" role="list" hidden>
-              <li><a href="accounting.html">Accounting</a></li>
-              <!-- Paused for now, not removed: re-enable once we have UK case studies for these verticals.
-              <li><a href="real-estate.html">Real estate</a></li>
-              <li><a href="clinics.html">Clinics &amp; dentists</a></li>
-              <li><a href="ecommerce.html">E-commerce</a></li>
-              <li><a href="law.html">Law firms</a></li>
-              -->
-              <li><a href="services.html#custom-operations-software">Custom software</a></li>
-              <li><a href="software.html">Code rescue &amp; audits</a></li>
-            </ul>
-          </div>
-          <a href="work.html">Engineering Experience</a>
+          <a href="services.html">Services</a>
+          <a href="work.html">Work</a>
           <a href="rates.html">Pricing</a>
+          <a href="about.html">About</a>
           <a href="contact.html">Contact</a>
-          <a href="contact.html" class="nav__cta" data-booking>Book a Practice Audit</a>
+          <a href="contact.html" class="nav__cta" data-booking>Book a Reconciliation Health Check</a>
         </nav>
         <div class="head-tools">
           <button
@@ -104,9 +87,27 @@
           <div class="plate__body">
             <h1 class="h1 rv">Security &amp; data protection.</h1>
             <p class="lede rv">
-              Accounting firms hold sensitive client data. Here&rsquo;s exactly
+              Fintechs move sensitive financial data. Here&rsquo;s exactly
               how we protect it.
             </p>
+            <ul class="scope-grid rv" role="list">
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Read-only access for the Health Check</span>
+                <p class="scope-card__text">Exports, API keys with read scope, or statement files. No write access to your accounts.</p>
+              </li>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">No card numbers (PANs) stored</span>
+                <p class="scope-card__text">We work from tokenised and settlement data.</p>
+              </li>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">NDA by default</span>
+                <p class="scope-card__text">Access is revoked and data deleted at the end of the engagement.</p>
+              </li>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Your cloud, if you prefer</span>
+                <p class="scope-card__text">Builds run on your cloud account when you prefer.</p>
+              </li>
+            </ul>
           </div>
         </div>
       </section>
@@ -117,15 +118,15 @@
             <span class="plate__idx">Compliance</span>
           </div>
           <div class="plate__body">
-            <h2 class="h2 rv">UK GDPR.</h2>
+            <h2 class="h2 rv">Data protection and controller roles.</h2>
             <div class="prose rv">
               <p>
-                When we build and run workflows for your practice, <b>you are
-                the data controller and we are a data processor</b> acting on
-                your documented instructions. We process personal data only
-                for the purposes you set, and a written <b>data processing
-                agreement (DPA) is available on request</b>, before a build
-                starts if you want it that way.
+                When we build and run reconciliation and money-movement
+                systems for you, <b>you are the data controller and we are a
+                data processor</b> acting on your documented instructions.
+                We process data only for the purposes you set, and a written
+                <b>data processing agreement (DPA) is available on
+                request</b>, before a build starts if you want it that way.
               </p>
             </div>
           </div>
@@ -141,15 +142,15 @@
             <h2 class="h2 rv">Where data is stored and processed.</h2>
             <div class="prose rv">
               <p>
-                Client data lives in <b>your own accounts</b>: Xero, QuickBooks,
-                your document storage, your practice management software. We do
-                not host client data on our own infrastructure. Where a build
-                passes data through a third-party tool (Make or Zapier for
-                moving data between systems, OpenAI or Anthropic for drafting
-                or reading documents, Twilio for notifications), that provider
-                and its data region is named before the build starts. UK and EU
-                regions are used wherever the provider offers them, and we tell
-                you plainly if a provider doesn&rsquo;t.
+                Reconciliation data lives in <b>your own accounts</b>: your
+                payment providers, your bank, your ledger. We do not host
+                your financial data on our own infrastructure unless you
+                prefer it that way, under NDA, with access removed at the end
+                of the engagement. Builds run on your cloud account when you
+                prefer. Where a build passes data through a third-party tool
+                (OpenAI or Anthropic for drafting or reading documents,
+                Slack or email for alerts), that provider and its data
+                region is named before the build starts.
               </p>
             </div>
           </div>
@@ -162,14 +163,16 @@
             <span class="plate__idx">Access</span>
           </div>
           <div class="plate__body">
-            <h2 class="h2 rv">Who can access client data.</h2>
+            <h2 class="h2 rv">Who can access your data.</h2>
             <div class="prose rv">
               <p>
                 Access to your systems is <b>least-privilege</b>: scoped to
                 what a build needs, nothing broader, and revocable by you at
-                any moment. Credentials are held in a secrets manager, never in
-                a spreadsheet, a document or a chat message. Every access event
-                is logged, so there is a record of who touched what, and when.
+                any moment. The Health Check works from read-only access
+                only, no card numbers are ever stored, and credentials are
+                held in a secrets manager, never in a spreadsheet, a document
+                or a chat message. Every access event is logged, so there is
+                a record of who touched what, and when.
               </p>
             </div>
           </div>
@@ -182,14 +185,13 @@
             <span class="plate__idx">AI use</span>
           </div>
           <div class="plate__body">
-            <h2 class="h2 rv">Client data is never used to train AI models.</h2>
+            <h2 class="h2 rv">Your data is never used to train AI models.</h2>
             <div class="prose rv">
               <p>
                 Where a build uses a language model, it is configured with
-                training switched off and the shortest retention the provider
-                allows. Your clients&rsquo; financial records and documents are
-                never used to train anyone&rsquo;s model, ours or the
-                provider&rsquo;s.
+                training switched off and the shortest retention the
+                provider allows. Your financial records are never used to
+                train anyone&rsquo;s model, ours or the provider&rsquo;s.
               </p>
             </div>
           </div>
@@ -205,17 +207,16 @@
             <h2 class="h2 rv">What happens when an engagement ends.</h2>
             <div class="prose rv">
               <p>
-                You own your data and accounts throughout, so there is nothing
-                to hand back. Our access is removed within five business days
-                of an engagement ending, and any data we held for diagnosing
-                issues (logs, support tickets) is deleted on the same
-                timeline, except where we&rsquo;re required to retain it for a
-                short period to meet a legal obligation.
+                You own your data and accounts throughout, so there is
+                nothing to hand back. Our access is revoked and data deleted
+                within five business days of an engagement ending, except
+                where we&rsquo;re required to retain it for a short period to
+                meet a legal obligation.
               </p>
             </div>
             <div class="btn-row rv">
               <a class="btn btn--ghost magnetic" href="privacy.html">Read the full privacy policy</a>
-              <a class="btn btn--ghost magnetic" href="mailto:victorukeh@constantgrid.com">Ask about the DPA</a>
+              <a class="btn btn--ghost magnetic" href="mailto:support@constantgrid.com">Ask about the DPA</a>
             </div>
           </div>
         </div>
@@ -224,21 +225,16 @@
 
     <footer class="site-foot">
       <div class="foot-in">
-        <p>&copy; <span data-year>2026</span> Constant Grid &middot; technology partner for UK and Irish accounting firms</p>
+        <p>&copy; <span data-year>2026</span> Constant Grid &middot; Payments engineering for companies that move money &middot; Lagos &middot; Serving the US, UK and EU</p>
         <ul class="foot-links" role="list">
-          <li><a href="index.html">Home</a></li>
+          <!-- Paused for now, not removed: accounting-firm positioning retired in favor of fintech reconciliation. Redirects to /services.
           <li><a href="accounting.html">Accounting</a></li>
-          <!-- Paused for now, not removed: re-enable once we have UK case studies for these verticals.
-          <li><a href="real-estate.html">Real estate</a></li>
-          <li><a href="clinics.html">Clinics &amp; dentists</a></li>
-          <li><a href="ecommerce.html">E-commerce</a></li>
-          <li><a href="law.html">Law firms</a></li>
           -->
-          <li><a href="services.html#custom-operations-software">Custom software</a></li>
-          <li><a href="software.html">Code rescue &amp; audits</a></li>
-          <li><a href="services.html">Capabilities</a></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="work.html">Work</a></li>
           <li><a href="rates.html">Pricing</a></li>
-          <li><a href="work.html">Engineering Experience</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a href="security.html" aria-current="page">Security</a></li>
           <li><a href="index.html#faq">FAQ</a></li>
           <li><a href="contact.html">Contact</a></li>
