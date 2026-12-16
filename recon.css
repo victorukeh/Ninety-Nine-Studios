@@ -311,7 +311,7 @@
 
 .recon__table {
   width: 100%;
-  min-width: 46rem;
+  min-width: 44rem;
   border-collapse: collapse;
   font-size: 0.75rem;
 }
@@ -363,8 +363,8 @@ tr[data-sev="crit"] .recon__sev-dot {
 }
 
 .recon__c-ref {
-  white-space: nowrap;
   color: var(--paper) !important;
+  overflow-wrap: anywhere;
 }
 
 .recon__c-date,
@@ -379,7 +379,7 @@ tr[data-sev="crit"] .recon__sev-dot {
 }
 
 .recon__c-why {
-  min-width: 22rem;
+  min-width: 14rem;
   line-height: 1.5;
 }
 
@@ -512,17 +512,22 @@ tr[data-sev="crit"] .recon__sev-dot {
    sub-heading needs air above it without opening a gap that reads as a new
    section. */
 
-.recon__lead {
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
-}
-
+/* The sub-heading that used to carry this top margin went with the parked
+   walkthrough well, so the note carries the spacing now. */
 .recon__lead-note {
   max-width: var(--measure);
-  margin: 0.5rem 0 0;
+  margin: clamp(1rem, 2vw, 1.5rem) 0 0;
   color: var(--slate);
   font-family: var(--font-body);
 }
 
 .recon__lead-note + .recon {
   margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+/* The hidden attribute loses to any author display rule, and .btn sets
+   display:inline-flex — so [hidden] buttons inside the panel stayed visible.
+   Reset was on screen before there was anything to reset. */
+.recon [hidden] {
+  display: none !important;
 }

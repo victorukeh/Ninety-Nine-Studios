@@ -142,7 +142,7 @@
         <div class="plate-in">
           <div class="plate__rail">
             <span class="plate__idx">Watch</span>
-            <span class="plate__rail-note">Two minutes, or run it yourself.</span>
+            <span class="plate__rail-note">Run it yourself. No slides.</span>
           </div>
           <div class="plate__body">
             <h2 class="h2 rv">See it working.</h2>
@@ -153,12 +153,17 @@
               and the amount, not into a spreadsheet nobody checks.
             </p>
 
+            <!-- The walkthrough well is parked, not deleted. A box that says
+                 "Demo coming soon" advertises an absence, and the live panel
+                 below is the stronger proof anyway. When the video exists,
+                 uncomment this and restore the "Two minutes, or run it
+                 yourself" rail note above.
             <h3 class="h4 rv">The two-minute walkthrough.</h3>
             <div class="video-frame rv" data-yt>
               <p class="video-frame__placeholder">Demo coming soon</p>
             </div>
+            -->
 
-            <h3 class="h4 rv recon__lead" data-recon-intro hidden>Or run it yourself, right here.</h3>
             <p class="rv recon__lead-note" data-recon-intro hidden>
               Pick a dataset and hit run. The matching happens in your browser,
               on synthetic feeds built to break the way real ones do.
@@ -173,8 +178,8 @@
                 <label class="recon__sel">
                   <span class="recon__sel-label">Dataset</span>
                   <select data-recon-scenario>
-                    <option value="marketplace">Marketplace payouts &middot; GBP</option>
                     <option value="acquiring">Card acquiring &middot; USD</option>
+                    <option value="marketplace">Marketplace payouts &middot; GBP</option>
                     <option value="crossborder">Cross-border payouts &middot; EUR</option>
                   </select>
                 </label>

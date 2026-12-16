@@ -591,7 +591,9 @@
   var state = { data: null, result: null, running: false, frame: 0 };
 
   function currentCfg() {
-    return SCENARIOS[el.scenario.value] || SCENARIOS.marketplace;
+    /* Dollars by default: the US is the first market, so the panel should
+       not open in a currency the visitor doesn't price in. */
+    return SCENARIOS[el.scenario.value] || SCENARIOS.acquiring;
   }
 
   /* Load the feeds without reconciling them: the panel shows what came in

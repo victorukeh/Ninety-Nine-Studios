@@ -133,7 +133,7 @@
         <div class="plate-in">
           <div class="plate__rail">
             <span class="plate__idx">The calendar</span>
-            <span class="plate__rail-note">Free, thirty minutes, no preparation needed.</span>
+            <span class="plate__rail-note">Free, 15 minutes, no preparation needed.</span>
           </div>
           <div class="plate__body">
             <h2 class="h2 rv">Pick a time.</h2>
@@ -154,17 +154,24 @@
           </div>
           <div class="plate__body">
             <h2 class="h2 rv">Or write it here.</h2>
-            <!-- TO GO LIVE: create a free form at https://formspree.io and
-                 replace FORM_ID below with the endpoint it gives you. Until
-                 that is done, console.js detects the placeholder and falls back
-                 to opening an email draft, so the form still works. -->
+            <!-- TO GO LIVE: get a free access key at https://web3forms.com
+                 (enter your email, they send the key back; there is no account
+                 to create) and replace ACCESS_KEY below with it. Until that is
+                 done console.js detects the placeholder and falls back to
+                 opening an email draft, so the form still works either way. -->
             <form
               class="form rv"
               id="intake"
-              action="https://formspree.io/f/FORM_ID"
+              action="https://api.web3forms.com/submit"
               method="POST"
               novalidate
             >
+              <input type="hidden" name="access_key" value="ACCESS_KEY" />
+              <input type="hidden" name="subject" value="Reconciliation Health Check request" />
+              <input type="hidden" name="from_name" value="Constant Grid website" />
+              <!-- Web3Forms discards any submission that fills this in, which
+                   stops the bulk of bot traffic without a CAPTCHA. -->
+              <input type="checkbox" name="botcheck" class="u-sr" tabindex="-1" autocomplete="off" aria-hidden="true" />
               <label class="field">
                 <span>Name</span>
                 <input id="name" name="name" type="text" autocomplete="name" required />
@@ -205,8 +212,9 @@
                 <a class="btn btn--ghost magnetic" href="#booking">Book a call instead</a>
               </div>
               <p class="note" data-form-note="hosted" hidden>
-                This goes straight to our inbox. Nothing is shared and nothing is
-                added to a mailing list. We reply within one business day.
+                This submits straight to our inbox&mdash;no mail app needed.
+                Nothing is shared and nothing is added to a mailing list. We
+                reply within one business day.
               </p>
               <p class="note" data-form-note="mailto">
                 This opens your email app with the text above as a draft, so

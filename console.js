@@ -254,19 +254,22 @@
   }
 
   /* ---- intake form ---------------------------------------------------------
-     The form posts to FORM_ENDPOINT (Formspree, Tally, or your own handler) so a
-     brief is never lost to a visitor with no mail app configured. Until that is
-     set up the form composes an email draft instead, exactly as it used to.
+     The form posts straight to Web3Forms so a brief is never lost to a visitor
+     with no mail app configured, which is the single biggest source of silent
+     drop-off on a contact page. Until the access key is filled in, the form
+     composes an email draft instead, exactly as it used to.
 
-     TO GO LIVE: create a free form at https://formspree.io, then put its
-     endpoint in the action attribute on #intake in contact.html. Nothing else
-     needs to change: this script steps aside as soon as a real action is set.
+     TO GO LIVE: get a free access key at https://web3forms.com (enter your
+     email, they send the key back; there is no account to create), then put it
+     in the access_key hidden input on #intake in contact.html. Nothing else
+     needs to change: this script steps aside as soon as a real key is set.
      -------------------------------------------------------------------------- */
 
   var form = $("#intake");
   if (form) {
-    var action = form.getAttribute("action") || "";
-    var wired = action && action.indexOf("FORM_ID") === -1;
+    var keyField = form.querySelector('input[name="access_key"]');
+    var key = keyField ? (keyField.value || "").trim() : "";
+    var wired = key && key.indexOf("ACCESS_KEY") === -1;
 
     if (!wired) {
       form.removeAttribute("action");
@@ -283,24 +286,22 @@
           if (el) el.focus();
           return;
         }
+        /* These are the fields the form actually has. The previous list was
+           left over from the old positioning and asked for an industry, an
+           employee count and a tools list that no longer exist, so every
+           draft carried six empty lines. */
         var body = [
           "Name: " + get("name"),
-          "Business email: " + get("email"),
+          "Work email: " + get("email"),
           "Company: " + get("company"),
-          "Website: " + get("website"),
-          "Industry: " + get("industry"),
-          "Number of employees: " + get("employees"),
-          "Current software and tools: " + get("tools"),
-          "How frequently this happens: " + get("frequency"),
+          "Payment providers: " + get("providers"),
+          "Rough monthly volume: " + get("volume"),
           "",
-          "Workflow to improve:",
+          "What's hurting most:",
           workflow,
-          "",
-          "Additional context:",
-          get("context"),
           ""
         ].join("\n");
-        window.location.href = mailto("Operations audit request", body);
+        window.location.href = mailto("Reconciliation Health Check request", body);
       });
     }
 

@@ -154,7 +154,11 @@
     b.type = "button";
     b.className = "globe__hit";
     b.setAttribute("aria-pressed", "false");
-    b.innerHTML = '<span class="u-sr">Clients in </span>' + place.name;
+    /* "Available in", not "Clients in": the Work page is honest that there
+       are no client case studies yet, and the globe must not contradict it.
+       Buyers are handing us money data; a claim we can't back costs more than
+       it wins. */
+    b.innerHTML = '<span class="u-sr">Available in </span>' + place.name;
     b.addEventListener("click", function () { select(place.id); });
     b.addEventListener("focus", function () { select(place.id, true); });
     hits.appendChild(b);
