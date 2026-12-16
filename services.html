@@ -23,6 +23,7 @@
     <link rel="stylesheet" href="console.css" />
     <link rel="stylesheet" href="graphics.css" />
     <link rel="stylesheet" href="redesign.css" />
+    <link rel="stylesheet" href="flow.css" />
   </head>  <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="progress" aria-hidden="true"></div>
@@ -103,6 +104,102 @@
           </div>
           <div class="plate__body">
             <h2 class="h2 rv">Health Check, Build, Operate.</h2>
+            <figure class="flow-fig rv">
+              <div class="flow">
+                <div class="flow__zone flow__zone--external">
+                  <div class="flow__head">
+                    <span class="flow__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.5" /><path d="M10.4 10.4 14 14" /></svg></span>
+                    <span>
+                      <b class="flow__name">01 &middot; Health Check</b>
+                      <span class="flow__sub">Read-only, fixed price</span>
+                    </span>
+                  </div>
+                  <div class="flow__card">
+                    <span class="flow__card-name">Period reconciled</span>
+                    <span class="flow__card-ref">usually the last 30 days</span>
+                    <span class="flow__card-amt">1 week</span>
+                  </div>
+                  <div class="flow__card">
+                    <span class="flow__card-name">Sources compared</span>
+                    <span class="flow__card-ref">providers, ledger, bank</span>
+                    <span class="flow__card-amt">3</span>
+                  </div>
+                  <div class="flow__card">
+                    <span class="flow__card-name">You receive</span>
+                    <span class="flow__card-ref">breaks by cause, value at risk</span>
+                    <span class="flow__card-amt">Report</span>
+                  </div>
+                  <p class="flow__note">Nothing is written, nothing is changed</p>
+                </div>
+                <div class="flow__arrow" aria-hidden="true"></div>
+                <div class="flow__zone flow__zone--ours">
+                  <div class="flow__head">
+                    <span class="flow__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="4.5" height="4.5" rx="1" /><rect x="9.5" y="2" width="4.5" height="4.5" rx="1" /><rect x="2" y="9.5" width="4.5" height="4.5" rx="1" /><rect x="9.5" y="9.5" width="4.5" height="4.5" rx="1" /></svg></span>
+                    <span>
+                      <b class="flow__name">02 &middot; Build</b>
+                      <span class="flow__sub">Quoted from the report</span>
+                    </span>
+                  </div>
+                  <div class="flow__card">
+                    <span class="flow__card-name">Matching</span>
+                    <span class="flow__card-ref">runs on your stack</span>
+                    <span class="flow__card-amt">Daily</span>
+                  </div>
+                  <div class="flow__card">
+                    <span class="flow__card-name">Exceptions queue</span>
+                    <span class="flow__card-ref">each break with its reason</span>
+                    <span class="flow__card-amt">Live</span>
+                  </div>
+                  <div class="flow__card">
+                    <span class="flow__card-name">Build window</span>
+                    <span class="flow__card-ref">scope fixed before we start</span>
+                    <span class="flow__card-amt">2-4 weeks</span>
+                  </div>
+                  <p class="flow__note">Your infrastructure, your code</p>
+                </div>
+                <div class="flow__arrow" aria-hidden="true"></div>
+                <div class="flow__zone">
+                  <div class="flow__head">
+                    <span class="flow__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 8.5h3L6 5l2.5 6.5L10.5 8.5h4" /></svg></span>
+                    <span>
+                      <b class="flow__name">03 &middot; Operate</b>
+                      <span class="flow__sub">Monthly, cancel anytime</span>
+                    </span>
+                  </div>
+                  <div class="flow__card">
+                    <span class="flow__card-name">Monitoring</span>
+                    <span class="flow__card-ref">breaks caught as they happen</span>
+                    <span class="flow__card-amt">Ongoing</span>
+                  </div>
+                  <div class="flow__card">
+                    <span class="flow__card-name">New providers</span>
+                    <span class="flow__card-ref">onboarded as you add them</span>
+                    <span class="flow__card-amt">Included</span>
+                  </div>
+                  <div class="flow__card">
+                    <span class="flow__card-name">Summary</span>
+                    <span class="flow__card-ref">what broke, what we fixed</span>
+                    <span class="flow__card-amt">Monthly</span>
+                  </div>
+                  <p class="flow__note">Breaks surface before month end</p>
+                </div>
+              </div>
+              <ul class="flow__chips" role="list">
+                <li class="flow__chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="1.5" /><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" /></svg><span>Read-only to start</span></li>
+                <li class="flow__chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 14.5 5.5v5L8 14.2 1.5 10.5v-5z" /><path d="M8 7.8 14.5 4M8 7.8 1.5 4M8 7.8v6.4" /></svg><span>Built on your stack</span></li>
+                <li class="flow__chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 11 2 7.5 5.5 4M10.5 4 14 7.5 10.5 11" /></svg><span>Code handed over</span></li>
+                <li class="flow__chip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 3.5h11v9h-11z" /><path d="M2.5 7.5h11" /></svg><span>Fixed quote per stage</span></li>
+              </ul>
+              <figcaption class="flow-fig__cap">
+                Each stage ends with a decision rather than an assumption. The
+                Health Check is read-only and finishes with a fixed quote, so
+                you decide whether to Build knowing the scope and the price.
+                Build finishes with the system running on your own
+                infrastructure, so you decide whether to Operate it yourself or
+                have us do it. Figures here describe the engagement, not results
+                from a past client.
+              </figcaption>
+            </figure>
             <ul class="scope-grid scope-grid--terms rv" role="list">
               <li class="scope-card sheen">
                 <span class="scope-card__label">01 &middot; Reconciliation Health Check</span>
@@ -228,6 +325,7 @@
           -->
           <li><a href="index.html">Home</a></li>
           <li><a href="services.html">Services</a></li>
+          <li><a href="solutions.html">Solutions</a></li>
           <li><a href="work.html">Work</a></li>
           <li><a href="rates.html">Pricing</a></li>
           <li><a href="about.html">About</a></li>
