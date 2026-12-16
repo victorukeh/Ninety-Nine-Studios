@@ -1,0 +1,528 @@
+/* =============================================================================
+   recon.css — the reconciliation demo panel.
+
+   Loaded after console.css and graphics.css on index.html. It introduces one
+   block, .recon, and borrows the existing tokens for every colour, so the
+   panel changes with the theme and with any future palette edit. Nothing here
+   overrides another file.
+
+   The panel has to read as a piece of software rather than a marketing
+   graphic: mono numerals, hairline rules, no shadows doing work that a border
+   can do, and state carried on data-attributes so JS never writes a style.
+   ============================================================================= */
+
+.recon {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  max-width: 56rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background:
+    radial-gradient(42rem 24rem at 50% -20%, var(--rd-cast), transparent 70%),
+    var(--rd-surface);
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--paper);
+}
+
+/* Without the script the panel never renders its controls, so the section
+   falls back to the prose above it rather than to a dead box. */
+.recon[data-recon-noscript] {
+  display: none;
+}
+
+/* ---- title bar -------------------------------------------------------------- */
+
+.recon__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--rd-surface-2);
+}
+
+.recon__title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--slate);
+  white-space: nowrap;
+}
+
+.recon__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--slate-dim);
+  flex: none;
+}
+
+.recon[data-phase="running"] .recon__dot {
+  background: var(--signal);
+  animation: recon-pulse 1.1s ease-in-out infinite;
+}
+
+.recon[data-phase="done"] .recon__dot {
+  background: var(--ok);
+}
+
+@keyframes recon-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.7); }
+}
+
+.recon__bar-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.recon__bar-actions .btn {
+  padding: 0.5rem 0.85rem;
+  font-size: 0.75rem;
+}
+
+.recon__sel {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.recon__sel-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate-dim);
+}
+
+.recon__sel select {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--paper);
+  background: var(--rd-surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  padding: 0.35rem 0.5rem;
+  cursor: pointer;
+}
+
+.recon__sel select:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 1px;
+}
+
+/* ---- feeds ------------------------------------------------------------------ */
+
+.recon__feeds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+
+.recon__feed {
+  padding: 0.9rem 1rem;
+  border-right: 1px solid var(--line);
+  min-width: 0;
+}
+
+.recon__feed:last-child {
+  border-right: 0;
+}
+
+.recon__feed-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+
+.recon__feed-tag {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--slate-dim);
+}
+
+/* The tick is the only thing that moves per feed: idle, reading, read. */
+.recon__feed-state {
+  margin-left: auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  flex: none;
+  transition: background 0.25s ease;
+}
+
+.recon__feed[data-state="live"] .recon__feed-state {
+  background: var(--signal);
+  animation: recon-pulse 0.9s ease-in-out infinite;
+}
+
+.recon__feed[data-state="done"] .recon__feed-state {
+  background: var(--ok);
+  animation: none;
+}
+
+.recon__feed-name {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--paper);
+  margin-bottom: 0.2rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recon__feed-count {
+  display: block;
+  color: var(--slate);
+  font-size: 0.75rem;
+}
+
+.recon__feed-value {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--paper);
+}
+
+/* ---- stage rail -------------------------------------------------------------- */
+
+.recon__stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--line);
+  background: var(--rd-surface-2);
+}
+
+.recon__stage {
+  position: relative;
+  padding: 0.6rem 1rem 0.6rem 1.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--slate-dim);
+  transition: color 0.25s ease;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recon__stage::before {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2.5px;
+  border-radius: 50%;
+  background: var(--line-strong);
+  transition: background 0.25s ease;
+}
+
+.recon__stage[data-state="live"] {
+  color: var(--signal);
+}
+
+.recon__stage[data-state="live"]::before {
+  background: var(--signal);
+}
+
+.recon__stage[data-state="done"] {
+  color: var(--slate);
+}
+
+.recon__stage[data-state="done"]::before {
+  background: var(--ok);
+}
+
+/* ---- status line -------------------------------------------------------------- */
+
+.recon__status {
+  padding: 0.7rem 1rem;
+  margin: 0;
+  color: var(--slate);
+  font-size: 0.78rem;
+  border-bottom: 1px solid var(--line);
+  min-height: 2.6rem;
+}
+
+/* ---- results ------------------------------------------------------------------ */
+
+.recon__tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+  margin: 0;
+}
+
+.recon__tile {
+  padding: 0.9rem 1rem;
+  border-right: 1px solid var(--line);
+  min-width: 0;
+}
+
+.recon__tile:last-child {
+  border-right: 0;
+}
+
+.recon__tile dt {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--slate-dim);
+  margin-bottom: 0.3rem;
+}
+
+.recon__tile dd {
+  margin: 0;
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  font-variant-numeric: tabular-nums;
+  color: var(--paper);
+  letter-spacing: -0.01em;
+}
+
+.recon__tile--risk dd {
+  color: var(--crit);
+}
+
+.recon__tile--ok dd {
+  color: var(--ok);
+}
+
+/* ---- exceptions table ---------------------------------------------------------- */
+
+.recon__table-wrap {
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.recon__table {
+  width: 100%;
+  min-width: 46rem;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.recon__table th {
+  text-align: left;
+  font-weight: 500;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--slate-dim);
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.recon__table td {
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--slate);
+  vertical-align: top;
+}
+
+.recon__table tr:last-child td {
+  border-bottom: 0;
+}
+
+.recon__table tr:hover td {
+  background: var(--signal-wash);
+}
+
+.recon__c-sev {
+  color: var(--paper) !important;
+  white-space: nowrap;
+}
+
+.recon__sev-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 0.45rem;
+  vertical-align: 1px;
+  background: var(--warn);
+}
+
+tr[data-sev="crit"] .recon__sev-dot {
+  background: var(--crit);
+}
+
+.recon__c-ref {
+  white-space: nowrap;
+  color: var(--paper) !important;
+}
+
+.recon__c-date,
+.recon__c-amt {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.recon__c-amt {
+  color: var(--paper) !important;
+  text-align: right;
+}
+
+.recon__c-why {
+  min-width: 22rem;
+  line-height: 1.5;
+}
+
+/* ---- report ---------------------------------------------------------------------- */
+
+.recon__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.recon__more {
+  margin: 0;
+  color: var(--slate-dim);
+  font-size: 0.72rem;
+}
+
+.recon__foot .btn {
+  margin-left: auto;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.75rem;
+}
+
+.recon__report-wrap {
+  border-top: 1px solid var(--line);
+}
+
+.recon__report-wrap summary {
+  padding: 0.7rem 1rem;
+  cursor: pointer;
+  color: var(--slate);
+  font-size: 0.75rem;
+  letter-spacing: 0.03em;
+}
+
+.recon__report-wrap summary:hover {
+  color: var(--signal);
+}
+
+.recon__report {
+  margin: 0;
+  padding: 0 1rem 1rem;
+  max-height: 22rem;
+  overflow: auto;
+  font-size: 0.7rem;
+  line-height: 1.6;
+  color: var(--slate);
+  white-space: pre;
+  tab-size: 2;
+}
+
+/* ---- the honest footnote ----------------------------------------------------------- */
+
+.recon__note {
+  margin: 0;
+  padding: 0.7rem 1rem;
+  border-top: 1px solid var(--line);
+  background: var(--rd-surface-2);
+  color: var(--slate-dim);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+/* ---- narrow ------------------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  .recon__feeds,
+  .recon__tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .recon__feed:nth-child(2),
+  .recon__tile:nth-child(2) {
+    border-right: 0;
+  }
+
+  .recon__feed:nth-child(-n + 1),
+  .recon__feed:nth-child(2),
+  .recon__tile:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .recon__stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .recon__bar-actions {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .recon__bar-actions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recon__dot,
+  .recon__feed-state {
+    animation: none !important;
+  }
+
+  .recon__stage,
+  .recon__stage::before,
+  .recon__feed-state {
+    transition: none;
+  }
+}
+
+/* console.css has no visually-hidden helper, and the table needs a caption
+   that screen readers get and sighted users do not. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- the two entry points ------------------------------------------------------
+   The walkthrough and the live panel sit in one section, so the second
+   sub-heading needs air above it without opening a gap that reads as a new
+   section. */
+
+.recon__lead {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.recon__lead-note {
+  max-width: var(--measure);
+  margin: 0.5rem 0 0;
+  color: var(--slate);
+  font-family: var(--font-body);
+}
+
+.recon__lead-note + .recon {
+  margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+}

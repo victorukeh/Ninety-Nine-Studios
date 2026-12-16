@@ -23,6 +23,8 @@
     <link rel="stylesheet" href="console.css" />
     <link rel="stylesheet" href="graphics.css" />
     <link rel="stylesheet" href="redesign.css" />
+    <link rel="stylesheet" href="flow.css" />
+    <link rel="stylesheet" href="recon.css" />
   </head>  <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="progress" aria-hidden="true"></div>
@@ -40,6 +42,7 @@
         <nav class="nav" id="primary-nav" data-open="false" aria-label="Primary">
           <a href="index.html" aria-current="page">Home</a>
           <a href="services.html">Services</a>
+          <a href="solutions.html">Solutions</a>
           <a href="work.html">Work</a>
           <a href="rates.html">Pricing</a>
           <a href="about.html">About</a>
@@ -125,26 +128,155 @@
         </div>
       </section>
 
-      <!-- ---- what we do (video) ------------------------------------------ -->
-      <!-- The frame below is empty on purpose. To go live, drop the YouTube
-           video id into data-yt and the player replaces the placeholder:
-           <div class="video-frame" data-yt="dQw4w9WgXcQ"> -->
+      <!-- ---- what we do (walkthrough + live demo) -------------------------- -->
+      <!-- Two ways into the same thing. The video well is still here and still
+           empty on purpose: drop a YouTube id into data-yt and console.js
+           swaps the placeholder for a player.
+             <div class="video-frame" data-yt="dQw4w9WgXcQ">
+           Below it, the panel is a real reconciliation rather than a picture of
+           one: three synthetic feeds generated in the browser from a fixed
+           seed, matched by recon.js with the same logic we write for clients.
+           If recon.js never loads, the panel hides itself and the walkthrough
+           and prose carry the section on their own. -->
       <section class="plate" id="watch">
         <div class="plate-in">
           <div class="plate__rail">
             <span class="plate__idx">Watch</span>
-            <span class="plate__rail-note">Two minutes, no slides.</span>
+            <span class="plate__rail-note">Two minutes, or run it yourself.</span>
           </div>
           <div class="plate__body">
             <h2 class="h2 rv">See it working.</h2>
             <p class="lede rv">
-              A Stripe payout, a ledger export and a bank statement, matched
-              automatically into one reconciled view. Anything that doesn&rsquo;t
-              match goes to an exceptions queue with the reason and the
-              amount, not into a spreadsheet nobody checks.
+              A processor settlement file, a ledger export and a bank
+              statement, matched into one reconciled view. Anything that
+              doesn&rsquo;t match goes to an exceptions queue with the reason
+              and the amount, not into a spreadsheet nobody checks.
             </p>
+
+            <h3 class="h4 rv">The two-minute walkthrough.</h3>
             <div class="video-frame rv" data-yt>
               <p class="video-frame__placeholder">Demo coming soon</p>
+            </div>
+
+            <h3 class="h4 rv recon__lead" data-recon-intro hidden>Or run it yourself, right here.</h3>
+            <p class="rv recon__lead-note" data-recon-intro hidden>
+              Pick a dataset and hit run. The matching happens in your browser,
+              on synthetic feeds built to break the way real ones do.
+            </p>
+
+            <div class="recon rv" data-recon data-recon-noscript data-phase="idle">
+              <div class="recon__bar">
+                <p class="recon__title">
+                  <span class="recon__dot" aria-hidden="true"></span>
+                  <span>three-way reconciliation &middot; <span data-recon-period>&nbsp;</span></span>
+                </p>
+                <label class="recon__sel">
+                  <span class="recon__sel-label">Dataset</span>
+                  <select data-recon-scenario>
+                    <option value="marketplace">Marketplace payouts &middot; GBP</option>
+                    <option value="acquiring">Card acquiring &middot; USD</option>
+                    <option value="crossborder">Cross-border payouts &middot; EUR</option>
+                  </select>
+                </label>
+                <div class="recon__bar-actions">
+                  <button type="button" class="btn btn--signal" data-recon-run>Run reconciliation</button>
+                  <button type="button" class="btn btn--ghost" data-recon-reset hidden>Reset</button>
+                </div>
+              </div>
+
+              <div class="recon__feeds">
+                <div class="recon__feed" data-feed="processor" data-state="idle">
+                  <div class="recon__feed-head">
+                    <span class="recon__feed-tag">Feed 1</span>
+                    <span class="recon__feed-state" aria-hidden="true"></span>
+                  </div>
+                  <b class="recon__feed-name" data-feed-name>&nbsp;</b>
+                  <span class="recon__feed-count" data-feed-count>&nbsp;</span>
+                  <span class="recon__feed-value" data-feed-value>&nbsp;</span>
+                </div>
+                <div class="recon__feed" data-feed="ledger" data-state="idle">
+                  <div class="recon__feed-head">
+                    <span class="recon__feed-tag">Feed 2</span>
+                    <span class="recon__feed-state" aria-hidden="true"></span>
+                  </div>
+                  <b class="recon__feed-name" data-feed-name>&nbsp;</b>
+                  <span class="recon__feed-count" data-feed-count>&nbsp;</span>
+                  <span class="recon__feed-value" data-feed-value>&nbsp;</span>
+                </div>
+                <div class="recon__feed" data-feed="bank" data-state="idle">
+                  <div class="recon__feed-head">
+                    <span class="recon__feed-tag">Feed 3</span>
+                    <span class="recon__feed-state" aria-hidden="true"></span>
+                  </div>
+                  <b class="recon__feed-name" data-feed-name>&nbsp;</b>
+                  <span class="recon__feed-count" data-feed-count>&nbsp;</span>
+                  <span class="recon__feed-value" data-feed-value>&nbsp;</span>
+                </div>
+              </div>
+
+              <ol class="recon__stages" role="list">
+                <li class="recon__stage" data-stage data-state="idle">Ingest</li>
+                <li class="recon__stage" data-stage data-state="idle">Normalise</li>
+                <li class="recon__stage" data-stage data-state="idle">Match</li>
+                <li class="recon__stage" data-stage data-state="idle">Classify</li>
+              </ol>
+
+              <p class="recon__status" data-recon-status aria-live="polite">&nbsp;</p>
+
+              <div data-recon-out hidden>
+                <dl class="recon__tiles">
+                  <div class="recon__tile">
+                    <dt>Records compared</dt>
+                    <dd data-tile="compared">&nbsp;</dd>
+                  </div>
+                  <div class="recon__tile recon__tile--ok">
+                    <dt>Cleared</dt>
+                    <dd data-tile="matched">&nbsp;</dd>
+                  </div>
+                  <div class="recon__tile">
+                    <dt>Exceptions</dt>
+                    <dd data-tile="exceptions">&nbsp;</dd>
+                  </div>
+                  <div class="recon__tile recon__tile--risk">
+                    <dt>Value at risk</dt>
+                    <dd data-tile="risk">&nbsp;</dd>
+                  </div>
+                </dl>
+
+                <div class="recon__table-wrap">
+                  <table class="recon__table">
+                    <caption class="sr-only">Exceptions found, most serious first</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Exception</th>
+                        <th scope="col">Reference</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">Amount</th>
+                        <th scope="col">Why, and what to do</th>
+                      </tr>
+                    </thead>
+                    <tbody data-recon-rows></tbody>
+                  </table>
+                </div>
+
+                <div class="recon__foot">
+                  <p class="recon__more" data-recon-more>&nbsp;</p>
+                  <button type="button" class="btn btn--ghost" data-recon-download>Download report</button>
+                </div>
+
+                <details class="recon__report-wrap">
+                  <summary>View the full reconciliation report</summary>
+                  <pre class="recon__report" data-recon-report></pre>
+                </details>
+              </div>
+
+              <p class="recon__note">
+                <b>Synthetic data, real matching.</b> The three feeds are
+                generated in your browser from a fixed seed and the matcher
+                runs client-side, so the same dataset always produces the same
+                breaks. On a real engagement this runs read-only against your
+                own processor, ledger and bank data.
+              </p>
             </div>
           </div>
         </div>
@@ -164,62 +296,108 @@
               Stripe, a sponsor bank, a payout partner, maybe a stablecoin
               rail, and three versions of the truth.
             </p>
-            <figure class="diagram rv">
-              <svg class="diagram__svg" viewBox="0 0 700 220" role="img" aria-labelledby="diagram-sources-title">
-                <title id="diagram-sources-title">Four money sources feeding three mismatched ledgers</title>
-                <g class="dg-node">
-                  <rect x="12" y="16" width="150" height="40" rx="8" />
-                  <text x="87" y="40" text-anchor="middle">Stripe</text>
-                </g>
-                <g class="dg-node">
-                  <rect x="12" y="68" width="150" height="40" rx="8" />
-                  <text x="87" y="92" text-anchor="middle">Sponsor bank</text>
-                </g>
-                <g class="dg-node">
-                  <rect x="12" y="120" width="150" height="40" rx="8" />
-                  <text x="87" y="144" text-anchor="middle">Payout partner</text>
-                </g>
-                <g class="dg-node">
-                  <rect x="12" y="172" width="150" height="40" rx="8" />
-                  <text x="87" y="196" text-anchor="middle">Stablecoin rail</text>
-                </g>
+            <!-- The same four-sources-three-ledgers story the old SVG told,
+                 except every element now carries the figure it stands for. The
+                 arithmetic is real and checkable: the four settlements sum to
+                 the bank statement, and the two breaks are the ledger and the
+                 processor disagreeing with it. A reader who adds it up finds it
+                 holds, which is the point. -->
+            <figure class="flow-fig rv">
+              <div class="flow">
+                <div class="flow__zone flow__zone--external">
+                  <div class="flow__head">
+                    <span class="flow__icon" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="1.5" y="3.5" width="13" height="9" rx="1.5" /><path d="M1.5 6.5h13" />
+                      </svg>
+                    </span>
+                    <span>
+                      <b class="flow__name">Money sources</b>
+                      <span class="flow__sub">What each provider says it sent</span>
+                    </span>
+                  </div>
+                  <div class="flow__card">
+                    <span class="flow__card-name">Stripe</span>
+                    <span class="flow__card-ref">payout po_3014</span>
+                    <span class="flow__card-amt">&pound;48,210.55</span>
+                  </div>
+                  <div class="flow__card">
+                    <span class="flow__card-name">Sponsor bank</span>
+                    <span class="flow__card-ref">ACH credit</span>
+                    <span class="flow__card-amt">&pound;12,004.00</span>
+                  </div>
+                  <div class="flow__card">
+                    <span class="flow__card-name">Payout partner</span>
+                    <span class="flow__card-ref">batch 8821</span>
+                    <span class="flow__card-amt">&pound;9,330.10</span>
+                  </div>
+                  <div class="flow__card">
+                    <span class="flow__card-name">Stablecoin rail</span>
+                    <span class="flow__card-ref">USDC, T+0</span>
+                    <span class="flow__card-amt">&pound;1,284.00</span>
+                  </div>
+                  <p class="flow__note">Four providers, four formats</p>
+                </div>
 
-                <path class="dg-edge" data-len style="--i:0" d="M162 36 C 260 36, 260 110, 330 110" />
-                <path class="dg-edge" data-len style="--i:1" d="M162 88 C 260 88, 260 110, 330 110" />
-                <path class="dg-edge" data-len style="--i:2" d="M162 140 C 260 140, 260 110, 330 110" />
-                <path class="dg-edge" data-len style="--i:3" d="M162 192 C 260 192, 260 110, 330 110" />
-                <path class="dg-pulse" data-len style="--i:0" d="M162 36 C 260 36, 260 110, 330 110" />
-                <path class="dg-pulse" data-len style="--i:1" d="M162 88 C 260 88, 260 110, 330 110" />
-                <path class="dg-pulse" data-len style="--i:2" d="M162 140 C 260 140, 260 110, 330 110" />
-                <path class="dg-pulse" data-len style="--i:3" d="M162 192 C 260 192, 260 110, 330 110" />
+                <div class="flow__arrow" aria-hidden="true"></div>
 
-                <g class="dg-node">
-                  <rect x="330" y="20" width="160" height="40" rx="8" />
-                  <text x="410" y="44" text-anchor="middle">Your ledger</text>
-                </g>
-                <g class="dg-node">
-                  <rect x="330" y="90" width="160" height="40" rx="8" />
-                  <text x="410" y="114" text-anchor="middle">Bank statement</text>
-                </g>
-                <g class="dg-node">
-                  <rect x="330" y="160" width="160" height="40" rx="8" />
-                  <text x="410" y="184" text-anchor="middle">Processor report</text>
-                </g>
+                <div class="flow__zone">
+                  <div class="flow__head">
+                    <span class="flow__icon" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 2.5h8a1.5 1.5 0 0 1 1.5 1.5v9.5H4.5A1.5 1.5 0 0 1 3 12z" /><path d="M5.5 6h5M5.5 8.5h5" />
+                      </svg>
+                    </span>
+                    <span>
+                      <b class="flow__name">Three versions of the truth</b>
+                      <span class="flow__sub">Same month, three totals</span>
+                    </span>
+                  </div>
+                  <div class="flow__card">
+                    <span class="flow__card-name">Your ledger</span>
+                    <span class="flow__card-ref">month to date</span>
+                    <span class="flow__card-amt">&pound;70,884.50</span>
+                  </div>
+                  <div class="flow__card">
+                    <span class="flow__card-name">Bank statement</span>
+                    <span class="flow__card-ref">what actually landed</span>
+                    <span class="flow__card-amt">&pound;70,828.65</span>
+                  </div>
+                  <div class="flow__card">
+                    <span class="flow__card-name">Processor report</span>
+                    <span class="flow__card-ref">net of fees</span>
+                    <span class="flow__card-amt">&pound;70,856.15</span>
+                  </div>
+                  <p class="flow__note">Nobody agrees with anybody</p>
+                </div>
 
-                <path class="dg-edge" data-len style="--i:4" d="M490 40 L 560 95" />
-                <path class="dg-edge" data-len style="--i:5" d="M490 110 L 560 105" />
-                <path class="dg-edge" data-len style="--i:6" d="M490 180 L 560 115" />
-                <path class="dg-pulse" data-len style="--i:4" d="M490 40 L 560 95" />
-                <path class="dg-pulse" data-len style="--i:5" d="M490 110 L 560 105" />
-                <path class="dg-pulse" data-len style="--i:6" d="M490 180 L 560 115" />
+                <div class="flow__arrow flow__arrow--break" aria-hidden="true"></div>
 
-                <g class="dg-node dg-node--risk">
-                  <rect x="560" y="80" width="128" height="50" rx="8" />
-                  <text x="624" y="100" text-anchor="middle">Don&rsquo;t match</text>
-                  <text x="624" y="118" text-anchor="middle">each other</text>
-                </g>
-              </svg>
-              <figcaption class="diagram__caption">Four sources, three ledgers, no single version of the truth&mdash;until the lines match.</figcaption>
+                <div class="flow__zone flow__zone--risk">
+                  <div class="flow__head">
+                    <span class="flow__icon" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 2.5 15 13.5H1z" /><path d="M8 6.5v3M8 11.5v.01" />
+                      </svg>
+                    </span>
+                    <span>
+                      <b class="flow__name">The break</b>
+                      <span class="flow__sub">Found at month end, if at all</span>
+                    </span>
+                  </div>
+                  <div class="flow__card flow__card--break">
+                    <span class="flow__card-name">Ledger vs bank</span>
+                    <span class="flow__card-ref">overstated</span>
+                    <span class="flow__card-amt">&pound;55.85</span>
+                  </div>
+                  <div class="flow__card flow__card--break">
+                    <span class="flow__card-name">Processor vs bank</span>
+                    <span class="flow__card-ref">fees not posted</span>
+                    <span class="flow__card-amt">&pound;27.50</span>
+                  </div>
+                  <p class="flow__note">Two breaks, no owner</p>
+                </div>
+              </div>
             </figure>
             <ul class="scope-grid rv" role="list">
               <li class="scope-card sheen">
@@ -305,7 +483,7 @@
         <div class="plate-in">
           <div class="plate__rail">
             <span class="plate__idx">Who we work with</span>
-            <span class="plate__rail-note">Teams that move money, 1&ndash;50 people.</span>
+            <span class="plate__rail-note">Teams that move money, 1-50 people.</span>
           </div>
           <div class="plate__body">
             <h2 class="h2 rv">Built for teams that move money.</h2>
@@ -388,28 +566,33 @@
           </div>
           <div class="plate__body">
             <h2 class="h2 rv">Health Check, Build, Operate.</h2>
-            <ol class="steps rv" role="list">
-              <li>
-                <h3 class="h4">Health Check &middot; 1 week</h3>
-                <p>
+            <!-- Numbered rail rather than a bulleted list: the three stages
+                 are sequential and the numbers carry that without a word. -->
+            <ol class="flow__rail rv" role="list">
+              <li class="flow__step" data-state="done">
+                <span class="flow__step-n"></span>
+                <b class="flow__step-t">Health Check &middot; 1 week</b>
+                <span class="flow__step-d">
                   We connect read-only to your providers and bank data and
                   reconcile a recent period. You get a written report:
                   what&rsquo;s unmatched, why, and how much.
-                </p>
+                </span>
               </li>
-              <li>
-                <h3 class="h4">Build &middot; 2&ndash;4 weeks</h3>
-                <p>
+              <li class="flow__step" data-state="done">
+                <span class="flow__step-n"></span>
+                <b class="flow__step-t">Build &middot; 2-4 weeks</b>
+                <span class="flow__step-d">
                   We automate the matching, the exceptions queue and the
                   reporting on your stack.
-                </p>
+                </span>
               </li>
-              <li>
-                <h3 class="h4">Operate &middot; monthly</h3>
-                <p>
+              <li class="flow__step" data-state="done">
+                <span class="flow__step-n"></span>
+                <b class="flow__step-t">Operate &middot; monthly</b>
+                <span class="flow__step-d">
                   We monitor it, fix breaks and add new providers as you
                   grow.
-                </p>
+                </span>
               </li>
             </ol>
           </div>
@@ -536,6 +719,7 @@
           -->
           <li><a href="index.html">Home</a></li>
           <li><a href="services.html">Services</a></li>
+          <li><a href="solutions.html">Solutions</a></li>
           <li><a href="work.html">Work</a></li>
           <li><a href="rates.html">Pricing</a></li>
           <li><a href="about.html">About</a></li>
@@ -554,5 +738,6 @@
     <script src="vendor/world-110m.js" defer></script>
     <script src="vendor/globe.js" defer></script>
     <script src="graphics.js" defer></script>
+    <script src="recon.js" defer></script>
   </body>
 </html>

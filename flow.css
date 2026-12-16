@@ -1,0 +1,574 @@
+/* =============================================================================
+   flow.css — the flow-diagram system.
+
+   Replaces the single fixed-viewBox SVG diagram the site had. That one needed
+   min-width: 700px and a horizontal scroller on phones, and every node in it
+   was an identical stroked rectangle containing a noun. The difference between
+   a diagram that explains a payments system and one that decorates a page is
+   whether it carries data: "Stripe" tells a reader nothing, "po_3014 ·
+   £48,210.55 · settled T+2" tells them what the system actually holds.
+
+   So this is HTML and CSS, not SVG. Zones and cards reflow, text stays
+   selectable and searchable, screen readers get a real document, and the
+   connectors rotate from horizontal to vertical when the layout stacks.
+
+   Grammar, in the order you build one:
+     .flow            the row of zones
+       .flow__zone      a tinted region = one actor (--external / --ours / --risk)
+         .flow__head      icon tile + name + sub-label
+         .flow__card      a white card carrying a reference and an amount
+         .flow__note      mono uppercase caption: the guarantee the zone makes
+       .flow__arrow     between zones; .is-active lights one path
+     .flow__chips     the capability row under a diagram
+     .flow__rail      numbered stage rail, 01..0n
+     .flow__time      status timeline, done -> current -> pending
+
+   Every colour comes from console.css tokens, so this themes with the rest of
+   the site and survives a palette change.
+   ============================================================================= */
+
+/* ---- the row ---------------------------------------------------------------- */
+
+.flow {
+  --flow-gap: clamp(0.5rem, 1.6vw, 1.1rem);
+  display: flex;
+  align-items: stretch;
+  gap: var(--flow-gap);
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
+}
+
+/* Zones share the row evenly; arrows take only the width they need. */
+.flow > .flow__zone {
+  flex: 1 1 0;
+}
+
+.flow > .flow__arrow {
+  flex: none;
+  width: clamp(1.75rem, 4vw, 3rem);
+}
+
+/* ---- zones ------------------------------------------------------------------- */
+
+.flow__zone {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  padding: clamp(0.75rem, 1.6vw, 1.1rem);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--rd-surface-2);
+  min-width: 0;
+}
+
+/* Something outside our control: a provider, a partner, a bank. Dashed, because
+   we read it rather than own it. */
+.flow__zone--external {
+  border-style: dashed;
+  border-color: var(--line-strong);
+  background: transparent;
+}
+
+/* The part we build. The only zone that carries the accent. */
+.flow__zone--ours {
+  border-color: var(--signal-edge);
+  background: var(--signal-wash);
+}
+
+/* Where the money goes missing. */
+.flow__zone--risk {
+  border-color: var(--crit);
+  background: var(--crit-wash);
+}
+
+/* ---- zone head ---------------------------------------------------------------- */
+
+.flow__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+  margin-bottom: 0.15rem;
+}
+
+.flow__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--r-sm);
+  background: var(--plate-3);
+  color: var(--slate);
+}
+
+.flow__zone--ours .flow__icon {
+  background: var(--signal);
+  color: var(--on-signal);
+}
+
+.flow__zone--risk .flow__icon {
+  background: var(--crit);
+  color: var(--ink);
+}
+
+.flow__icon svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  display: block;
+}
+
+.flow__name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--paper);
+  line-height: 1.25;
+}
+
+.flow__sub {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--slate-dim);
+  line-height: 1.35;
+}
+
+/* ---- cards -------------------------------------------------------------------- */
+
+/* The payload. A card without a figure on it is a box with a noun in it, which
+   is the thing this system exists to stop. */
+.flow__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.15rem 0.6rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--rd-surface);
+  box-shadow: 0 1px 2px rgba(16, 28, 42, 0.04);
+}
+
+.flow__card-name {
+  grid-column: 1;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--paper);
+  min-width: 0;
+}
+
+.flow__card-ref {
+  grid-column: 1;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--slate-dim);
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+
+.flow__card-amt {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--paper);
+  white-space: nowrap;
+}
+
+.flow__card--muted {
+  background: transparent;
+  box-shadow: none;
+  border-style: dashed;
+}
+
+.flow__card--muted .flow__card-name,
+.flow__card--muted .flow__card-amt {
+  color: var(--slate-dim);
+  font-weight: 500;
+}
+
+/* A card whose figure is the problem. */
+.flow__card--break .flow__card-amt {
+  color: var(--crit);
+  font-weight: 700;
+}
+
+/* ---- zone note ----------------------------------------------------------------- */
+
+/* The sentence the picture is making, stated rather than implied. */
+.flow__note {
+  margin: auto 0 0;
+  padding-top: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--slate-dim);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.flow__zone--risk .flow__note {
+  color: var(--crit);
+}
+
+.flow__ellipsis {
+  text-align: center;
+  color: var(--slate-dim);
+  letter-spacing: 0.3em;
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+/* ---- arrows ---------------------------------------------------------------------- */
+
+/* Straight and orthogonal. A bezier between two ledgers implies a smooth
+   relationship that is exactly what is not happening. */
+.flow__arrow {
+  position: relative;
+  align-self: center;
+  height: 1rem;
+}
+
+.flow__arrow::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0.35rem;
+  height: 1px;
+  background: var(--line-strong);
+  transition: background 0.3s ease;
+}
+
+.flow__arrow::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 0;
+  height: 0;
+  transform: translateY(-50%);
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 6px solid var(--line-strong);
+  transition: border-left-color 0.3s ease;
+}
+
+.flow__arrow.is-active::before {
+  background: var(--signal);
+}
+
+.flow__arrow.is-active::after {
+  border-left-color: var(--signal);
+}
+
+.flow__arrow--break::before {
+  background: var(--crit);
+}
+
+.flow__arrow--break::after {
+  border-left-color: var(--crit);
+}
+
+/* ---- capability chips -------------------------------------------------------------- */
+
+.flow__chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.4rem;
+  margin: clamp(1rem, 2.5vw, 1.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow__chip {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--slate);
+}
+
+.flow__chip svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+  padding: 0.22rem;
+  border-radius: 3px;
+  background: var(--signal);
+  color: var(--on-signal);
+  box-sizing: content-box;
+}
+
+/* ---- numbered stage rail ------------------------------------------------------------- */
+
+.flow__rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: flow-step;
+}
+
+.flow__step {
+  position: relative;
+  padding: 1.6rem 0.75rem 0 0;
+  min-width: 0;
+  counter-increment: flow-step;
+}
+
+/* The connecting line runs behind the dots and stops at the last step. */
+.flow__step::before {
+  content: "";
+  position: absolute;
+  top: 0.3rem;
+  left: 0.5rem;
+  right: 0;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.flow__step:last-child::before {
+  right: calc(100% - 0.5rem);
+}
+
+.flow__step::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--rd-surface);
+  box-sizing: border-box;
+}
+
+.flow__step[data-state="done"]::after {
+  background: var(--signal);
+  border-color: var(--signal);
+}
+
+.flow__step-n {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--slate-dim);
+  margin-bottom: 0.3rem;
+}
+
+.flow__step-n::before {
+  content: "0" counter(flow-step);
+}
+
+.flow__step-t {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--paper);
+  margin-bottom: 0.25rem;
+  line-height: 1.2;
+}
+
+.flow__step-d {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: var(--slate);
+  line-height: 1.45;
+}
+
+/* ---- status timeline ------------------------------------------------------------------- */
+
+.flow__time {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+}
+
+.flow__t {
+  position: relative;
+  padding-top: 1.1rem;
+  text-align: center;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--slate-dim);
+  min-width: 0;
+}
+
+.flow__t::before {
+  content: "";
+  position: absolute;
+  top: 0.26rem;
+  left: 50%;
+  right: -50%;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.flow__t:last-child::before {
+  display: none;
+}
+
+.flow__t::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--rd-surface);
+  box-sizing: border-box;
+}
+
+.flow__t[data-state="done"] {
+  color: var(--paper);
+}
+
+.flow__t[data-state="done"]::after {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+
+.flow__t[data-state="done"]::before {
+  background: var(--ok);
+}
+
+/* ---- caption ---------------------------------------------------------------------------- */
+
+.flow-fig {
+  margin: 0;
+}
+
+.flow-fig__cap {
+  margin: clamp(0.75rem, 2vw, 1.1rem) 0 0;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--slate);
+  max-width: var(--measure);
+}
+
+/* ---- stacking ----------------------------------------------------------------------------
+   The old SVG diagram answered narrow screens with a horizontal scrollbar, which
+   is how a diagram goes unread. This one turns the row into a column and
+   rotates the arrows a quarter turn. */
+
+@media (max-width: 800px) {
+  .flow {
+    flex-direction: column;
+  }
+
+  .flow > .flow__arrow {
+    width: 1.5rem;
+    height: 1.5rem;
+    align-self: center;
+  }
+
+  .flow__arrow::before {
+    top: 0;
+    bottom: 0.35rem;
+    left: 50%;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .flow__arrow::after {
+    top: auto;
+    bottom: 0;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 6px solid var(--line-strong);
+    border-bottom: 0;
+  }
+
+  .flow__arrow.is-active::after {
+    border-top-color: var(--signal);
+    border-left-color: transparent;
+  }
+
+  .flow__arrow--break::after {
+    border-top-color: var(--crit);
+    border-left-color: transparent;
+  }
+
+  .flow__rail {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+  }
+
+  /* Vertical rail: the line runs down the left gutter instead of across. */
+  .flow__step {
+    padding: 0 0 1.25rem 1.5rem;
+  }
+
+  .flow__step::before {
+    top: 0.5rem;
+    bottom: 0;
+    left: 0.28rem;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .flow__step:last-child::before {
+    display: none;
+  }
+
+  .flow__time {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+  }
+
+  .flow__t {
+    padding: 0 0 0.8rem 1.4rem;
+    text-align: left;
+  }
+
+  .flow__t::before {
+    top: 0.5rem;
+    bottom: 0;
+    left: 0.26rem;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .flow__t::after {
+    left: 0;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow__arrow::before,
+  .flow__arrow::after {
+    transition: none;
+  }
+}
