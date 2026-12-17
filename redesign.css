@@ -423,6 +423,9 @@ a { color: var(--signal); }
   border-radius: 999px;
   background: var(--rd-surface-2);
   border: 1px solid var(--line);
+  /* The slot held a placeholder div before there was a photo; now it holds a
+     square portrait, and object-fit is what keeps the circle a circle. */
+  object-fit: cover;
 }
 .founder__text .lede { max-width: 56ch; }
 .founder__text .btn { margin-top: .9rem; }

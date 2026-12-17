@@ -765,9 +765,32 @@
     );
   }
 
+  /* Seven rows, not twelve: enough to show the shape of a real exceptions
+     queue and still readable on a phone. The list is sorted critical-first, so
+     a late settlement — a warning, and often the one a visitor recognises from
+     their own week — would otherwise never make the cut. If none is in the top
+     seven, the last row gives up its place to the first one that exists. */
+  var ROWS = 7;
+
+  function pickRows(exceptions) {
+    var shown = exceptions.slice(0, ROWS);
+    var hasLate = false;
+    for (var i = 0; i < shown.length; i++) {
+      if (shown[i].code === "late_settlement") { hasLate = true; break; }
+    }
+    if (hasLate) return shown;
+    for (var j = ROWS; j < exceptions.length; j++) {
+      if (exceptions[j].code === "late_settlement") {
+        shown[shown.length - 1] = exceptions[j];
+        break;
+      }
+    }
+    return shown;
+  }
+
   function paintRows(cfg, res) {
     el.rows.textContent = "";
-    var shown = res.exceptions.slice(0, 12);
+    var shown = pickRows(res.exceptions);
 
     for (var i = 0; i < shown.length; i++) {
       var ex = shown[i];
@@ -892,4 +915,36 @@
   for (var n = 0; n < intro.length; n++) intro[n].hidden = false;
 
   loadFeeds();
+
+  /* An empty table is a worse first impression than no table, so the panel
+     reconciles itself the first time it is on screen. Once only: a visitor who
+     scrolls back up is not made to watch it again, and "Run again" is still
+     theirs to press. reduced-motion is already handled inside run(), which
+     skips the paced reveal and goes straight to the result. */
+  var autoRan = false;
+
+  function autoRun() {
+    if (autoRan) return;
+    autoRan = true;
+    run();
+  }
+
+  if (typeof IntersectionObserver === "function") {
+    var watcher = new IntersectionObserver(
+      function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            watcher.disconnect();
+            autoRun();
+            return;
+          }
+        }
+      },
+      { threshold: 0.35 }
+    );
+    watcher.observe(root);
+  } else {
+    /* No observer: run it anyway rather than leave the table empty. */
+    autoRun();
+  }
 })();

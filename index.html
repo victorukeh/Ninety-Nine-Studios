@@ -3,18 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="We find and fix where money goes missing between your payment providers, your ledger and your bank. Built by a payments engineer from a leading African fintech." />
-    <title>Constant Grid: Payments reconciliation and money-movement engineering for fintechs</title>
+    <meta name="description" content="Find out what doesn't match, what hasn't settled and where your payouts are exposed. One week, read-only, fixed price." />
+    <title>Constant Grid: reconciliation, settlements and payment security</title>
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://constantgrid.com/" />
     <link rel="canonical" href="https://constantgrid.com/" />
-    <meta property="og:title" content="Constant Grid: Payments reconciliation and money-movement engineering for fintechs" />
-    <meta property="og:description" content="We find and fix where money goes missing between your payment providers, your ledger and your bank. Then we automate the matching so it stays fixed." />
+    <meta property="og:title" content="Constant Grid: reconciliation, settlements and payment security" />
+    <meta property="og:description" content="Find out what doesn't match, what hasn't settled and where your payouts are exposed. One week, read-only, fixed price." />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Constant Grid: Payments reconciliation and money-movement engineering for fintechs" />
-    <meta name="twitter:description" content="We find and fix where money goes missing between your payment providers, your ledger and your bank. Then we automate the matching so it stays fixed." />
+    <meta name="twitter:title" content="Constant Grid: reconciliation, settlements and payment security" />
+    <meta name="twitter:description" content="Find out what doesn't match, what hasn't settled and where your payouts are exposed. One week, read-only, fixed price." />
     <link rel="icon" href="images/favicon-grid.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,7 +32,8 @@
     <div class="announce-bar">
       <p class="announce-bar__in">
         <span class="announce-bar__tag">Limited</span>
-        Free Reconciliation Health Check for the first 3 founding clients this quarter &middot;
+        First 3 Health Checks free, in exchange for a reference call and an
+        anonymised case study &middot;
         <a data-booking href="contact.html">Claim a slot</a>
       </p>
     </div>
@@ -46,8 +47,9 @@
           <a href="work.html">Work</a>
           <a href="rates.html">Pricing</a>
           <a href="about.html">About</a>
+          <a href="security.html">Security</a>
           <a href="contact.html">Contact</a>
-          <a href="contact.html" class="nav__cta" data-booking>Book a Reconciliation Health Check</a>
+          <a href="contact.html" class="nav__cta" data-booking>Book a Health Check</a>
         </nav>
         <div class="head-tools">
           <button
@@ -89,19 +91,23 @@
         <div class="hero-in hero-in--globe">
           <div class="hero__copy">
             <h1 class="h1 hero__h1 rv">
-              Fix broken money flows <span class="accent">before they cost you.</span>
+              Your payments, ledger and bank don&rsquo;t agree.
+              <span class="accent">We find out why in one week.</span>
             </h1>
             <p class="hero__lede rv">
-              We track down mismatches across your payment gateways, ledgers,
-              and bank feeds, repair the pipelines, and build custom
-              reconciliation apps that keep every transaction aligned.
+              We handle reconciliation, settlements and payment security for
+              companies of 1 to 50 people that move money.
             </p>
             <div class="btn-row rv">
               <a class="btn btn--signal magnetic" data-booking href="contact.html">
-                Book a Reconciliation Health Check
+                Book a Health Check
               </a>
-              <a class="btn btn--ghost magnetic" href="#watch">See how it works</a>
+              <a class="btn btn--ghost magnetic" href="#watch">Run the live demo</a>
             </div>
+            <p class="note rv">
+              Read-only access &middot; Fixed price &middot; Refunded if we
+              find nothing
+            </p>
           </div>
 
           <!-- The globe is decoration with a point: it says who we work with.
@@ -121,14 +127,14 @@
               <p class="globe__card-note"></p>
             </div>
             <p class="note">
-              <b>Where we work:</b> the US first. We also take on fintechs in
-              the UK and EU, and invoice in GBP or EUR on request.
+              <b>Where we work:</b> Availabe in
+              the US, UK and EU. Invoices in USD, GBP or EUR.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- ---- what we do (walkthrough + live demo) -------------------------- -->
+      <!-- ---- demo (live reconciliation) ----------------------------------- -->
       <!-- Two ways into the same thing. The video well is still here and still
            empty on purpose: drop a YouTube id into data-yt and console.js
            swaps the placeholder for a player.
@@ -136,44 +142,37 @@
            Below it, the panel is a real reconciliation rather than a picture of
            one: three synthetic feeds generated in the browser from a fixed
            seed, matched by recon.js with the same logic we write for clients.
-           If recon.js never loads, the panel hides itself and the walkthrough
-           and prose carry the section on their own. -->
+           It runs itself when it scrolls into view, so the first thing a
+           visitor sees is results rather than an empty table. If recon.js never
+           loads, the panel hides itself and the prose carries the section on
+           its own. -->
       <section class="plate" id="watch">
         <div class="plate-in">
           <div class="plate__rail">
-            <span class="plate__idx">Watch</span>
+            <span class="plate__idx">The demo</span>
             <span class="plate__rail-note">Run it yourself. No slides.</span>
           </div>
           <div class="plate__body">
-            <h2 class="h2 rv">See it working.</h2>
+            <h2 class="h2 rv">Run it yourself.</h2>
             <p class="lede rv">
-              A processor settlement file, a ledger export and a bank
-              statement, matched into one reconciled view. Anything that
-              doesn&rsquo;t match goes to an exceptions queue with the reason
-              and the amount, not into a spreadsheet nobody checks.
+              <b>Synthetic data, generated in your browser. Real engagements
+              run read-only.</b> A processor settlement file, a ledger export
+              and a bank statement, matched into one reconciled view. Anything
+              that doesn&rsquo;t match goes to an exceptions queue with the
+              reason and the amount, not into a spreadsheet nobody checks.
             </p>
 
-            <!-- The walkthrough well is parked, not deleted. A box that says
-                 "Demo coming soon" advertises an absence, and the live panel
-                 below is the stronger proof anyway. When the video exists,
-                 uncomment this and restore the "Two minutes, or run it
-                 yourself" rail note above.
-            <h3 class="h4 rv">The two-minute walkthrough.</h3>
-            <div class="video-frame rv" data-yt>
-              <p class="video-frame__placeholder">Demo coming soon</p>
-            </div>
-            -->
-
             <p class="rv recon__lead-note" data-recon-intro hidden>
-              Pick a dataset and hit run. The matching happens in your browser,
-              on synthetic feeds built to break the way real ones do.
+              It runs on its own when you reach it. Pick a different dataset
+              and run it again: the matching happens in your browser, on
+              synthetic feeds built to break the way real ones do.
             </p>
 
             <div class="recon rv" data-recon data-recon-noscript data-phase="idle">
               <div class="recon__bar">
                 <p class="recon__title">
                   <span class="recon__dot" aria-hidden="true"></span>
-                  <span>three-way reconciliation &middot; <span data-recon-period>&nbsp;</span></span>
+                  <span>three-way reconciliation &middot; sample period <span data-recon-period>&nbsp;</span></span>
                 </p>
                 <label class="recon__sel">
                   <span class="recon__sel-label">Dataset</span>
@@ -226,6 +225,11 @@
                 <li class="recon__stage" data-stage data-state="idle">Classify</li>
               </ol>
 
+              <p class="recon__feeds-note">
+                The bank feed has daily summary lines, so it has far fewer
+                records than the other two.
+              </p>
+
               <p class="recon__status" data-recon-status aria-live="polite">&nbsp;</p>
 
               <div data-recon-out hidden>
@@ -275,13 +279,6 @@
                 </details>
               </div>
 
-              <p class="recon__note">
-                <b>Synthetic data, real matching.</b> The three feeds are
-                generated in your browser from a fixed seed and the matcher
-                runs client-side, so the same dataset always produces the same
-                breaks. On a real engagement this runs read-only against your
-                own processor, ledger and bank data.
-              </p>
             </div>
           </div>
         </div>
@@ -406,115 +403,206 @@
             </figure>
             <ul class="scope-grid rv" role="list">
               <li class="scope-card sheen">
-                <span class="scope-card__label">Settlements land late, in batches</span>
-                <p class="scope-card__text">They arrive a day late and in batches, with the fees already taken out.</p>
+                <span class="scope-card__label">Numbers don&rsquo;t match</span>
+                <p class="scope-card__text">Your provider, ledger and bank each show a different total.</p>
               </li>
               <li class="scope-card sheen">
-                <span class="scope-card__label">Refunds and reversals don&rsquo;t match</span>
-                <p class="scope-card__text">Refunds, chargebacks and reversals don&rsquo;t match their original transaction.</p>
+                <span class="scope-card__label">Settlements are late or short</span>
+                <p class="scope-card__text">Money arrives in batches with fees already taken out.</p>
               </li>
               <li class="scope-card sheen">
-                <span class="scope-card__label">Month-end takes days</span>
-                <p class="scope-card__text">Finance spends days closing the month, and nobody can say exactly what the break is.</p>
+                <span class="scope-card__label">Refunds don&rsquo;t line up</span>
+                <p class="scope-card__text">Reversals don&rsquo;t match the original payment.</p>
               </li>
               <li class="scope-card sheen">
-                <span class="scope-card__label">You can&rsquo;t produce a clean report</span>
-                <p class="scope-card__text">A partner bank or auditor asks for a report you can&rsquo;t produce cleanly.</p>
+                <span class="scope-card__label">Payouts are exposed</span>
+                <p class="scope-card__text">Nobody can quickly show who can change or approve one.</p>
               </li>
             </ul>
-            <!-- <p class="lede rv">
-              Every unmatched line is either lost money, a compliance risk or
-              an angry customer.
-            </p> -->
           </div>
         </div>
       </section>
 
-      <!-- ---- what we build ------------------------------------------------- -->
+      <!-- ---- who it's for -------------------------------------------------- -->
       <section class="plate">
         <div class="plate-in">
           <div class="plate__rail">
-            <span class="plate__idx">What we build</span>
-            <span class="plate__rail-note">Whatever fixes the reconciliation, not one fixed tool.</span>
-          </div>
-          <div class="plate__body">
-            <h2 class="h2 rv">What we build.</h2>
-            <ul class="scope-grid rv" role="list">
-              <li>
-                <a class="scope-card sheen" href="services.html">
-                  <span class="scope-card__label">Automated reconciliation</span>
-                  <p class="scope-card__text">
-                    Three-way matching across your processors, your ledger
-                    and your bank statements, every day.
-                  </p>
-                </a>
-              </li>
-              <li>
-                <a class="scope-card sheen" href="services.html">
-                  <span class="scope-card__label">An exceptions queue</span>
-                  <p class="scope-card__text">
-                    Anything that doesn&rsquo;t match goes to one place, with
-                    the reason, the amount and who owns it.
-                  </p>
-                </a>
-              </li>
-              <li>
-                <a class="scope-card sheen" href="services.html">
-                  <span class="scope-card__label">Alerts and daily reports</span>
-                  <p class="scope-card__text">
-                    Slack or email when a settlement is late, short or
-                    missing. Ready for your finance team, your partner bank
-                    or an auditor.
-                  </p>
-                </a>
-              </li>
-              <li>
-                <a class="scope-card sheen" href="services.html">
-                  <span class="scope-card__label">Money features for non-fintechs</span>
-                  <p class="scope-card__text">
-                    Wallets, payouts, split payments and refunds built on
-                    your providers, with the ledger done properly from day
-                    one.
-                  </p>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- ---- who we work with --------------------------------------------- -->
-      <section class="plate plate--lit">
-        <div class="plate-in">
-          <div class="plate__rail">
-            <span class="plate__idx">Who we work with</span>
+            <span class="plate__idx">Who it&rsquo;s for</span>
             <span class="plate__rail-note">Teams that move money, 1-50 people.</span>
           </div>
           <div class="plate__body">
             <h2 class="h2 rv">Built for teams that move money.</h2>
+            <p class="lede rv">
+              You have 1 to 50 people, several providers or banks, and no
+              payments team.
+            </p>
             <ul class="scope-grid rv" role="list">
               <li class="scope-card sheen">
-                <span class="scope-card__label">Payments &amp; cross-border</span>
-                <p class="scope-card__text">Payments, wallet, remittance and cross-border startups.</p>
+                <span class="scope-card__label">Cross-border payments and remittance</span>
+                <p class="scope-card__text">Several currencies, rails and bank partners.</p>
               </li>
               <li class="scope-card sheen">
-                <span class="scope-card__label">Neobanks &amp; card programmes</span>
-                <p class="scope-card__text">Neobanks, card programmes and earned-wage-access products.</p>
+                <span class="scope-card__label">Marketplaces and payout platforms</span>
+                <p class="scope-card__text">You pay sellers, drivers, hosts or creators.</p>
               </li>
               <li class="scope-card sheen">
-                <span class="scope-card__label">Lending &amp; BNPL</span>
-                <p class="scope-card__text">Lending and BNPL platforms collecting and disbursing funds.</p>
+                <span class="scope-card__label">Neobanks and card programmes</span>
+                <p class="scope-card__text">You answer to a sponsor bank.</p>
               </li>
               <li class="scope-card sheen">
-                <span class="scope-card__label">Marketplaces &amp; SaaS payouts</span>
-                <p class="scope-card__text">Marketplaces and SaaS platforms paying out to sellers, drivers or contractors.</p>
+                <span class="scope-card__label">Lending and BNPL</span>
+                <p class="scope-card__text">You disburse loans and collect repayments.</p>
+              </li>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Teams with a tool nobody runs</span>
+                <p class="scope-card__text">Your exceptions queue keeps growing.</p>
               </li>
             </ul>
+            <p class="note rv">
+              Only one provider and a spreadsheet that still works? You
+              probably don&rsquo;t need us yet.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- what we do ---------------------------------------------------- -->
+      <section class="plate plate--lit">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">What we do</span>
+            <span class="plate__rail-note">Reconciliation, settlements, security.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">What we do.</h2>
+            <ul class="scope-grid rv" role="list">
+              <li>
+                <a class="scope-card sheen" href="services.html">
+                  <span class="scope-card__label">Reconciliation</span>
+                  <p class="scope-card__text">
+                    We match your provider, ledger and bank records, explain
+                    every difference and clear the exceptions.
+                  </p>
+                </a>
+              </li>
+              <li>
+                <a class="scope-card sheen" href="services.html">
+                  <span class="scope-card__label">Settlements</span>
+                  <p class="scope-card__text">
+                    We track what should have arrived, what did, and what is
+                    late, short or missing.
+                  </p>
+                </a>
+              </li>
+              <li>
+                <a class="scope-card sheen" href="security.html">
+                  <span class="scope-card__label">Security</span>
+                  <p class="scope-card__text">
+                    We review and tighten the controls around your money:
+                    access, API keys, webhooks, payout approvals and audit
+                    logs.
+                  </p>
+                </a>
+              </li>
+            </ul>
+            <p class="note rv">
+              Our security work covers controls around moving money. It is not
+              penetration testing, and it is not PCI DSS or SOC&nbsp;2
+              certification.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- how it works -------------------------------------------------- -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">How it works</span>
+            <span class="plate__rail-note">Health Check, then Build, then Operate.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">Start small. Fix what matters.</h2>
+            <!-- Numbered rail rather than a bulleted list: the three stages
+                 are sequential and the numbers carry that without a word. The
+                 price sits on the step it belongs to, so nobody has to open
+                 the pricing page to find out whether this is affordable. -->
+            <ol class="flow__rail rv" role="list">
+              <li class="flow__step" data-state="done">
+                <span class="flow__step-n"></span>
+                <b class="flow__step-t">Health Check &middot; 1 week</b>
+                <span class="flow__step-d">
+                  A written report on what doesn&rsquo;t match, what
+                  hasn&rsquo;t settled and where payouts are exposed. Includes
+                  a prioritised fix list and a 30-minute walkthrough.
+                  <b>From $1,500. Refunded if we find nothing.</b>
+                </span>
+              </li>
+              <li class="flow__step" data-state="done">
+                <span class="flow__step-n"></span>
+                <b class="flow__step-t">Build &middot; 2-4 weeks</b>
+                <span class="flow__step-d">
+                  Automated matching, settlement alerts, payout approvals and
+                  audit logs on your systems. Includes a runbook and handover.
+                  <b>From $5,000, fixed price.</b>
+                </span>
+              </li>
+              <li class="flow__step" data-state="done">
+                <span class="flow__step-n"></span>
+                <b class="flow__step-t">Operate &middot; monthly</b>
+                <span class="flow__step-d">
+                  We monitor, investigate exceptions, chase late settlements
+                  and check access. Includes a monthly report and quarterly
+                  review.
+                  <b>From $600 a month, 3-month minimum.</b>
+                </span>
+              </li>
+            </ol>
+            <p class="note rv">
+              You keep every decision: write-offs, approvals and final sign-off
+              stay with you.
+            </p>
+            <div class="btn-row rv">
+              <a class="btn btn--ghost magnetic" href="rates.html">See the full pricing</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- why constant grid --------------------------------------------- -->
+      <section class="plate plate--lit">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">Why Constant Grid</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">Why Constant Grid.</h2>
+            <ul class="scope-grid rv" role="list">
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Payments engineers</span>
+                <p class="scope-card__text">Our founder built and ran reconciliation pipelines that handled about 1M tasks a day at a leading African fintech.</p>
+              </li>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">You own the code we build for you</span>
+                <p class="scope-card__text">It lives in your repo, on your infrastructure, with a runbook. There&rsquo;s no subscription to cancel.</p>
+              </li>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Fixed scope, fixed price</span>
+                <p class="scope-card__text">You approve both before work starts.</p>
+              </li>
+            </ul>
+            <div class="btn-row rv">
+              <a class="btn btn--ghost magnetic" href="work.html">Our engineering experience</a>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- ---- reliability ---------------------------------------------------- -->
+      <!-- The four principles stay: they are the security message stated as
+           engineering practice. The "~1M / day" stat moved up to "Why Constant
+           Grid", so the claim appears there and in the founder note, and
+           nowhere else. -->
       <section class="plate">
         <div class="plate-in">
           <div class="plate__rail">
@@ -541,91 +629,6 @@
                 <p class="scope-card__text">You hear about a break the day it happens, not at month end.</p>
               </li>
             </ul>
-            <dl class="metrics rv">
-              <div class="metric sheen">
-                <dt class="metric__v tick" data-tick="1" data-tick-prefix="~" data-tick-suffix="M / day">~1M / day</dt>
-                <dd class="metric__b">
-                  <span class="metric__l">Automated tasks a day, running unattended</span>
-                  <span class="metric__d">
-                    Built at a leading African fintech. Unattended, because
-                    every failure raised an
-                    alert instead of going silent. Same principle on your
-                    reconciliation.
-                  </span>
-                </dd>
-              </div>
-            </dl>
-            <div class="btn-row rv">
-              <a class="btn btn--ghost magnetic" href="work.html">Our engineering experience</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ---- how it works -------------------------------------------------- -->
-      <section class="plate plate--lit">
-        <div class="plate-in">
-          <div class="plate__rail">
-            <span class="plate__idx">How it works</span>
-            <span class="plate__rail-note">Health Check, then Build, then Operate.</span>
-          </div>
-          <div class="plate__body">
-            <h2 class="h2 rv">Health Check, Build, Operate.</h2>
-            <!-- Numbered rail rather than a bulleted list: the three stages
-                 are sequential and the numbers carry that without a word. -->
-            <ol class="flow__rail rv" role="list">
-              <li class="flow__step" data-state="done">
-                <span class="flow__step-n"></span>
-                <b class="flow__step-t">Health Check &middot; 1 week</b>
-                <span class="flow__step-d">
-                  We connect read-only to your providers and bank data and
-                  reconcile a recent period. You get a written report:
-                  what&rsquo;s unmatched, why, and how much.
-                </span>
-              </li>
-              <li class="flow__step" data-state="done">
-                <span class="flow__step-n"></span>
-                <b class="flow__step-t">Build &middot; 2-4 weeks</b>
-                <span class="flow__step-d">
-                  We automate the matching, the exceptions queue and the
-                  reporting on your stack.
-                </span>
-              </li>
-              <li class="flow__step" data-state="done">
-                <span class="flow__step-n"></span>
-                <b class="flow__step-t">Operate &middot; monthly</b>
-                <span class="flow__step-d">
-                  We monitor it, fix breaks and add new providers as you
-                  grow.
-                </span>
-              </li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <!-- ---- how we're different ---------------------------------------- -->
-      <section class="plate">
-        <div class="plate-in">
-          <div class="plate__rail">
-            <span class="plate__idx">How we&rsquo;re different</span>
-          </div>
-          <div class="plate__body">
-            <h2 class="h2 rv">How we&rsquo;re different.</h2>
-            <ul class="scope-grid rv" role="list">
-              <li class="scope-card sheen">
-                <span class="scope-card__label">Payments people, not generalists</span>
-                <p class="scope-card__text">We&rsquo;ve built and run money movement at scale. We know what a settlement file actually looks like.</p>
-              </li>
-              <li class="scope-card sheen">
-                <span class="scope-card__label">Your stack, your data</span>
-                <p class="scope-card__text">We build on your infrastructure and hand over the code. There&rsquo;s no platform to get locked into.</p>
-              </li>
-              <li class="scope-card sheen">
-                <span class="scope-card__label">Fixed scope, fixed price</span>
-                <p class="scope-card__text">You know the cost before we start.</p>
-              </li>
-            </ul>
           </div>
         </div>
       </section>
@@ -646,7 +649,19 @@
               </details>
               <details>
                 <summary>Which providers do you work with?</summary>
-                <p class="faq__a">Any provider with an API or a settlement file. That includes Stripe, Adyen, Checkout.com, PayPal, GoCardless, Plaid, Modern Treasury, sponsor banks and stablecoin rails such as USDC.</p>
+                <p class="faq__a">Any provider with a settlement file or a read-only API. That includes Stripe, Adyen, PayPal, GoCardless and sponsor banks. If we can&rsquo;t connect to yours, we&rsquo;ll tell you before you pay.</p>
+              </details>
+              <details>
+                <summary>What does security include?</summary>
+                <p class="faq__a">Who can access your payment systems, how API keys and webhooks are protected, how payouts are approved, and what gets logged. It doesn&rsquo;t include penetration testing or PCI DSS or SOC&nbsp;2 certification.</p>
+              </details>
+              <details>
+                <summary>Can you move our money?</summary>
+                <p class="faq__a">No. The Health Check is read-only. In later work, you approve every movement of money.</p>
+              </details>
+              <details>
+                <summary>Can we give you files instead of access?</summary>
+                <p class="faq__a">Yes. Exported files are enough for a Health Check.</p>
               </details>
               <details>
                 <summary>Is this a SaaS product?</summary>
@@ -658,7 +673,7 @@
               </details>
               <details>
                 <summary>What if the Health Check finds nothing?</summary>
-                <p class="faq__a">Then you have a clean bill of health in writing, and the fee is refunded.</p>
+                <p class="faq__a">You get that in writing, and we refund a paid Health Check in full.</p>
               </details>
             </div>
           </div>
@@ -673,17 +688,28 @@
           </div>
           <div class="plate__body">
             <div class="founder rv">
-              <div class="founder__photo" aria-hidden="true">
-                <!-- Placeholder slot: swap this div for an <img src="images/victor-ukeh.jpg" alt="Victor Ukeh"> when a photo is ready. -->
-              </div>
+              <img
+                class="founder__photo"
+                src="images/victor-ukeh.jpg"
+                alt="Victor Ukeh, founder of Constant Grid"
+                width="560"
+                height="560"
+                loading="lazy"
+                decoding="async"
+              />
               <div class="founder__text">
                 <h2 class="h2">Founded by Victor Ukeh.</h2>
                 <p class="lede">
-                  Victor Ukeh is a distributed systems payments engineer who spent his career on
-                  fintech systems that move money at scale. Constant Grid brings that same rigour to
-                  smaller teams who can&rsquo;t yet hire it full time.
+                  I&rsquo;m a payments engineer. I built and ran
+                  money-movement systems at a leading African fintech,
+                  including reconciliation pipelines that handled about 1M
+                  tasks a day. I started Constant Grid to bring that discipline
+                  to small teams that can&rsquo;t hire for it full time.
                 </p>
-                <a class="btn btn--ghost magnetic" href="https://linkedin.com/in/victor-ukeh" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+                <div class="btn-row">
+                  <a class="btn btn--signal magnetic" data-booking href="contact.html">Book a 20-minute intro</a>
+                  <a class="btn btn--ghost magnetic" href="https://linkedin.com/in/victor-ukeh" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </div>
               </div>
             </div>
           </div>
@@ -700,12 +726,11 @@
             <div class="cta-plate rv">
               <h2 class="h2">Find out what&rsquo;s not matching.</h2>
               <p class="lede">
-                One week, read-only, fixed price. You&rsquo;ll know exactly
-                where your money is.
+                One week. Read-only. Fixed price. Refunded if we find nothing.
               </p>
               <div class="btn-row">
-                <a class="btn btn--signal" data-booking href="contact.html">Book a Reconciliation Health Check</a>
-                <a class="btn btn--ghost" data-email-brief="Reconciliation Health Check" href="contact.html">
+                <a class="btn btn--signal" data-booking href="contact.html">Book a Health Check</a>
+                <a class="btn btn--ghost" data-email-brief="Health Check" href="contact.html">
                   Email us instead
                 </a>
               </div>
@@ -717,7 +742,7 @@
 
     <footer class="site-foot">
       <div class="foot-in">
-        <p>&copy; <span data-year>2026</span> Constant Grid &middot; Payments engineering for companies that move money &middot; Lagos &middot; Serving the US, UK and EU</p>
+        <p>&copy; <span data-year>2026</span> Constant Grid &middot; Reconciliation, settlements and payment security &middot; Working with companies in the US, UK and EU &middot; Invoices in USD, GBP or EUR</p>
         <ul class="foot-links" role="list">
           <!-- Paused for now, not removed: accounting-firm positioning retired in favor of fintech reconciliation. Redirects to /services.
           <li><a href="accounting.html">Accounting</a></li>
@@ -734,6 +759,7 @@
           <li><a href="https://linkedin.com/in/victor-ukeh" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           <li><a href="https://github.com/victorukeh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
         </ul>
       </div>
     </footer>

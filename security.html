@@ -3,18 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="How Constant Grid protects your data: read-only access for the Health Check, no card numbers stored, NDA by default, and what happens when an engagement ends." />
-    <title>Security &amp; Data Protection &middot; Constant Grid</title>
+    <meta name="description" content="Read-only access, no card numbers stored, NDA by default, and access removed when the work ends." />
+    <title>How we protect your data: Constant Grid</title>
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://constantgrid.com/security.html" />
     <link rel="canonical" href="https://constantgrid.com/security.html" />
-    <meta property="og:title" content="Security &amp; data protection &middot; Constant Grid" />
-    <meta property="og:description" content="Fintechs move sensitive financial data. Here's exactly how we protect it." />
+    <meta property="og:title" content="How we protect your data: Constant Grid" />
+    <meta property="og:description" content="Read-only access, no card numbers stored, NDA by default, and access removed when the work ends." />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Security &amp; data protection &middot; Constant Grid" />
-    <meta name="twitter:description" content="Fintechs move sensitive financial data. Here's exactly how we protect it." />
+    <meta name="twitter:title" content="How we protect your data: Constant Grid" />
+    <meta name="twitter:description" content="Read-only access, no card numbers stored, NDA by default, and access removed when the work ends." />
     <link rel="icon" href="images/favicon-grid.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,7 +30,8 @@
     <div class="announce-bar">
       <p class="announce-bar__in">
         <span class="announce-bar__tag">Limited</span>
-        Free Reconciliation Health Check for the first 3 founding clients this quarter &middot;
+        First 3 Health Checks free, in exchange for a reference call and an
+        anonymised case study &middot;
         <a data-booking href="contact.html">Claim a slot</a>
       </p>
     </div>
@@ -44,8 +45,9 @@
           <a href="work.html">Work</a>
           <a href="rates.html">Pricing</a>
           <a href="about.html">About</a>
+          <a href="security.html" aria-current="page">Security</a>
           <a href="contact.html">Contact</a>
-          <a href="contact.html" class="nav__cta" data-booking>Book a Reconciliation Health Check</a>
+          <a href="contact.html" class="nav__cta" data-booking>Book a Health Check</a>
         </nav>
         <div class="head-tools">
           <button
@@ -86,7 +88,24 @@
             <span class="plate__rail-note">For firms handling sensitive client data.</span>
           </div>
           <div class="plate__body">
-            <h1 class="h1 rv">Security &amp; data protection.</h1>
+            <h1 class="h1 rv">How we protect your data.</h1>
+            <!-- Two different things share the word "security" here: the work
+                 we sell, and the policy that governs our own handling of client
+                 data. A visitor arriving from the nav wants one or the other,
+                 so the page says which is which before anything else. -->
+            <div class="cta-plate rv">
+              <h2 class="h4">Looking for our security service?</h2>
+              <p>
+                We review access, API keys, webhooks, payout approvals and
+                audit logs as part of every Health Check.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn--ghost magnetic" href="index.html#watch">See how it works</a>
+              </div>
+              <p class="note">
+                This page explains how we protect your data while we do it.
+              </p>
+            </div>
             <p class="lede rv">
               Fintechs move sensitive financial data. Here&rsquo;s exactly
               how we protect it.
@@ -109,6 +128,11 @@
                 <p class="scope-card__text">Builds run on your cloud account when you prefer.</p>
               </li>
             </ul>
+            <p class="note rv">
+              Constant Grid does not currently hold SOC&nbsp;2, ISO&nbsp;27001
+              or PCI DSS certification. We work from read-only access or
+              exported files, and we do not store card numbers.
+            </p>
           </div>
         </div>
       </section>
@@ -217,6 +241,7 @@
             </div>
             <div class="btn-row rv">
               <a class="btn btn--ghost magnetic" href="privacy.html">Read the full privacy policy</a>
+              <a class="btn btn--ghost magnetic" href="terms.html">Read the terms</a>
               <a class="btn btn--ghost magnetic" href="mailto:support@constantgrid.com">Ask about the DPA</a>
             </div>
           </div>
@@ -226,7 +251,7 @@
 
     <footer class="site-foot">
       <div class="foot-in">
-        <p>&copy; <span data-year>2026</span> Constant Grid &middot; Payments engineering for companies that move money &middot; Lagos &middot; Serving the US, UK and EU</p>
+        <p>&copy; <span data-year>2026</span> Constant Grid &middot; Reconciliation, settlements and payment security &middot; Working with companies in the US, UK and EU &middot; Invoices in USD, GBP or EUR</p>
         <ul class="foot-links" role="list">
           <!-- Paused for now, not removed: accounting-firm positioning retired in favor of fintech reconciliation. Redirects to /services.
           <li><a href="accounting.html">Accounting</a></li>
@@ -243,6 +268,7 @@
           <li><a href="https://linkedin.com/in/victor-ukeh" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           <li><a href="https://github.com/victorukeh" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
         </ul>
       </div>
     </footer>

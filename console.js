@@ -154,7 +154,7 @@
   });
 
   $$("[data-email-brief]").forEach(function (el) {
-    var subject = el.getAttribute("data-email-brief") || "Code Health Check";
+    var subject = el.getAttribute("data-email-brief") || "Health Check";
     el.setAttribute("href", mailto(subject, DEFAULT_BRIEF));
   });
 
@@ -301,7 +301,7 @@
           workflow,
           ""
         ].join("\n");
-        window.location.href = mailto("Reconciliation Health Check request", body);
+        window.location.href = mailto("Health Check request", body);
       });
     }
 
