@@ -523,14 +523,6 @@ a { color: var(--signal); }
 
 .globe-panel { min-width: 0; }
 
-.globe__card {
-  background: var(--rd-surface);
-  border-color: var(--line);
-  box-shadow: var(--shadow);
-}
-
-.globe__card-name { color: var(--paper); }
-
 @media (max-width: 900px) {
   .hero-in--globe { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 }

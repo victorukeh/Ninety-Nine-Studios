@@ -3,18 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Find out what doesn't match, what hasn't settled and where your payouts are exposed. One week, read-only, fixed price." />
-    <title>Constant Grid: reconciliation, settlements and payment security</title>
+    <meta name="description" content="We build payouts, ledgers, daily reconciliation and payment automations for companies of 1 to 50 people. Fixed price, and you own the code." />
+    <title>Constant Grid: payouts, ledgers and reconciliation</title>
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://constantgrid.com/" />
     <link rel="canonical" href="https://constantgrid.com/" />
-    <meta property="og:title" content="Constant Grid: reconciliation, settlements and payment security" />
-    <meta property="og:description" content="Find out what doesn't match, what hasn't settled and where your payouts are exposed. One week, read-only, fixed price." />
+    <meta property="og:title" content="Constant Grid: payouts, ledgers and reconciliation" />
+    <meta property="og:description" content="We build payouts, ledgers, daily reconciliation and payment automations for companies of 1 to 50 people. Fixed price, and you own the code." />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Constant Grid: reconciliation, settlements and payment security" />
-    <meta name="twitter:description" content="Find out what doesn't match, what hasn't settled and where your payouts are exposed. One week, read-only, fixed price." />
+    <meta name="twitter:title" content="Constant Grid: payouts, ledgers and reconciliation" />
+    <meta name="twitter:description" content="We build payouts, ledgers, daily reconciliation and payment automations for companies of 1 to 50 people. Fixed price, and you own the code." />
     <link rel="icon" href="images/favicon-grid.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -91,12 +91,12 @@
         <div class="hero-in hero-in--globe">
           <div class="hero__copy">
             <h1 class="h1 hero__h1 rv">
-              Your payments, ledger and bank don&rsquo;t agree.
-              <span class="accent">We find out why in one week.</span>
+              Move money and <span class="accent">prove where it went.</span>
             </h1>
             <p class="hero__lede rv">
-              We handle reconciliation, settlements and payment security for
-              companies of 1 to 50 people that move money.
+              We build payouts, ledgers, daily reconciliation and payment
+              automations for companies of 1 to 50 people. Fixed price, on your
+              systems, and you own the code.
             </p>
             <div class="btn-row rv">
               <a class="btn btn--signal magnetic" data-booking href="contact.html">
@@ -105,30 +105,22 @@
               <a class="btn btn--ghost magnetic" href="#watch">Run the live demo</a>
             </div>
             <p class="note rv">
-              Read-only access &middot; Fixed price &middot; Refunded if we
-              find nothing
+              Health Checks are read-only and refunded if we find nothing worth
+              fixing.
             </p>
           </div>
 
-          <!-- The globe is decoration with a point: it says who we work with.
-               Everything it conveys is also written in the note underneath, so
+          <!-- The globe is decoration with a point: land drawn from the same
+               squares as the 3x3 mark, markets picked out in the accent, and
+               sample payments running between four cities so one of them can
+               break. Everything it conveys is also written underneath, so
                nothing is lost if the canvas never paints. -->
           <div class="globe-panel rv">
-            <div class="globe" data-globe>
-              <canvas
-                class="globe__canvas"
-                role="img"
-                aria-label="A globe highlighting the United States, where we work first, with the UK and EU shown as secondary markets."
-              ></canvas>
-              <div class="globe__hits"></div>
-            </div>
-            <div class="globe__card" hidden>
-              <span class="globe__card-name"></span>
-              <p class="globe__card-note"></p>
-            </div>
+            <div class="grid-globe" data-grid-globe></div>
+            <p class="globe__hint">Sample payments</p>
             <p class="note">
-              <b>Where we work:</b> Availabe in
-              the US, UK and EU. Invoices in USD, GBP or EUR.
+              <b>Where we work:</b> Available in the US, UK and EU. Invoices in
+              USD, GBP or EUR.
             </p>
           </div>
         </div>
@@ -471,44 +463,78 @@
         <div class="plate-in">
           <div class="plate__rail">
             <span class="plate__idx">What we do</span>
-            <span class="plate__rail-note">Reconciliation, settlements, security.</span>
+            <span class="plate__rail-note">Movement, reconciliation, automations.</span>
           </div>
           <div class="plate__body">
-            <h2 class="h2 rv">What we do.</h2>
+            <h2 class="h2 rv">Three things, one money system.</h2>
             <ul class="scope-grid rv" role="list">
               <li>
-                <a class="scope-card sheen" href="services.html">
+                <a class="scope-card sheen" href="services.html#money-movement">
+                  <span class="scope-card__label">Money movement</span>
+                  <p class="scope-card__text">
+                    Payouts, wallets and split payments on a double-entry
+                    ledger. Every payment has an approval, a record and a safe
+                    retry. <b>Payouts from $9,000.</b>
+                  </p>
+                </a>
+              </li>
+              <li>
+                <a class="scope-card sheen" href="services.html#reconciliation">
                   <span class="scope-card__label">Reconciliation</span>
                   <p class="scope-card__text">
-                    We match your provider, ledger and bank records, explain
-                    every difference and clear the exceptions.
+                    Your provider, ledger and bank matched every day. Anything
+                    that doesn&rsquo;t match shows up with the amount and the
+                    reason. <b>From $5,000.</b>
                   </p>
                 </a>
               </li>
               <li>
-                <a class="scope-card sheen" href="services.html">
-                  <span class="scope-card__label">Settlements</span>
+                <a class="scope-card sheen" href="services.html#automations">
+                  <span class="scope-card__label">Payment automations</span>
                   <p class="scope-card__text">
-                    We track what should have arrived, what did, and what is
-                    late, short or missing.
-                  </p>
-                </a>
-              </li>
-              <li>
-                <a class="scope-card sheen" href="security.html">
-                  <span class="scope-card__label">Security</span>
-                  <p class="scope-card__text">
-                    We review and tighten the controls around your money:
-                    access, API keys, webhooks, payout approvals and audit
-                    logs.
+                    One manual job, gone in about a week: late settlement
+                    alerts, refund matching, payout approvals, fee checks or
+                    your month-end pack. <b>From $1,500 each.</b>
                   </p>
                 </a>
               </li>
             </ul>
             <p class="note rv">
-              Our security work covers controls around moving money. It is not
-              penetration testing, and it is not PCI DSS or SOC&nbsp;2
-              certification.
+              We build the system. Your licensed provider moves the money, and
+              your team approves it.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---- the lifecycle ------------------------------------------------- -->
+      <!-- Seven steps, one chain. It is here because "we build payment
+           systems" means nothing until a reader can see the shape of one, and
+           because the last link closing back onto the first is the whole
+           argument for building movement and reconciliation together. -->
+      <section class="plate">
+        <div class="plate-in">
+          <div class="plate__rail">
+            <span class="plate__idx">The shape of it</span>
+            <span class="plate__rail-note">One ledger, end to end.</span>
+          </div>
+          <div class="plate__body">
+            <h2 class="h2 rv">What a payment looks like when we build it.</h2>
+            <figure class="flow-fig rv">
+              <ol class="chain" role="list">
+                <li class="chain__link">Payment in</li>
+                <li class="chain__link">Ledger entry</li>
+                <li class="chain__link">Balance updated</li>
+                <li class="chain__link">Payout approved</li>
+                <li class="chain__link">Provider sends</li>
+                <li class="chain__link">Bank confirms</li>
+                <li class="chain__link chain__link--end">Matched</li>
+              </ol>
+            </figure>
+            <p class="lede rv">
+              Each step writes to the same ledger, so the last step checks the
+              first. When something is late, short or doubled, you hear that
+              day.
             </p>
           </div>
         </div>
@@ -519,45 +545,46 @@
         <div class="plate-in">
           <div class="plate__rail">
             <span class="plate__idx">How it works</span>
-            <span class="plate__rail-note">Health Check, then Build, then Operate.</span>
+            <span class="plate__rail-note">Four ways in. Start at any of them.</span>
           </div>
           <div class="plate__body">
-            <h2 class="h2 rv">Start small. Fix what matters.</h2>
-            <!-- Numbered rail rather than a bulleted list: the three stages
-                 are sequential and the numbers carry that without a word. The
-                 price sits on the step it belongs to, so nobody has to open
-                 the pricing page to find out whether this is affordable. -->
-            <ol class="flow__rail rv" role="list">
-              <li class="flow__step" data-state="done">
-                <span class="flow__step-n"></span>
-                <b class="flow__step-t">Health Check &middot; 1 week</b>
-                <span class="flow__step-d">
-                  A written report on what doesn&rsquo;t match, what
-                  hasn&rsquo;t settled and where payouts are exposed. Includes
-                  a prioritised fix list and a 30-minute walkthrough.
-                  <b>From $1,500. Refunded if we find nothing.</b>
-                </span>
+            <h2 class="h2 rv">Start with what you know you need.</h2>
+            <!-- These are four doors into the same system, not four stages of
+                 one project, so they read as cards rather than a numbered
+                 rail. The price sits on the card it belongs to, so nobody has
+                 to open the pricing page to find out whether this is
+                 affordable. -->
+            <ul class="scope-grid rv" role="list">
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Not sure what&rsquo;s wrong?</span>
+                <p class="scope-card__text">
+                  <b>Health Check, one week, from $1,500.</b> A written report
+                  of every break, what it&rsquo;s worth and what to fix first.
+                </p>
               </li>
-              <li class="flow__step" data-state="done">
-                <span class="flow__step-n"></span>
-                <b class="flow__step-t">Build &middot; 2-4 weeks</b>
-                <span class="flow__step-d">
-                  Automated matching, settlement alerts, payout approvals and
-                  audit logs on your systems. Includes a runbook and handover.
-                  <b>From $5,000, fixed price.</b>
-                </span>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">One job eating your week?</span>
+                <p class="scope-card__text">
+                  <b>Automation, about one week, from $1,500.</b> A single
+                  manual task replaced, with a fixed scope.
+                </p>
               </li>
-              <li class="flow__step" data-state="done">
-                <span class="flow__step-n"></span>
-                <b class="flow__step-t">Operate &middot; monthly</b>
-                <span class="flow__step-d">
-                  We monitor, investigate exceptions, chase late settlements
-                  and check access. Includes a monthly report and quarterly
-                  review.
-                  <b>From $600 a month, 3-month minimum.</b>
-                </span>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Need the whole thing?</span>
+                <p class="scope-card__text">
+                  <b>Build, quoted against a written scope you approve
+                  first.</b> Reconciliation from $5,000, payouts from $9,000,
+                  ledger and wallets from $15,000.
+                </p>
               </li>
-            </ol>
+              <li class="scope-card sheen">
+                <span class="scope-card__label">Want us to keep it running?</span>
+                <p class="scope-card__text">
+                  <b>Operate, from $600 a month, three-month minimum.</b>
+                  Monitoring, exceptions and a monthly report.
+                </p>
+              </li>
+            </ul>
             <p class="note rv">
               You keep every decision: write-offs, approvals and final sign-off
               stay with you.
@@ -584,7 +611,7 @@
               </li>
               <li class="scope-card sheen">
                 <span class="scope-card__label">You own the code we build for you</span>
-                <p class="scope-card__text">It lives in your repo, on your infrastructure, with a runbook. There&rsquo;s no subscription to cancel.</p>
+                <p class="scope-card__text">It lives in your repo, on your infrastructure, with a runbook. You own the code, so you can stop any time after the minimum term.</p>
               </li>
               <li class="scope-card sheen">
                 <span class="scope-card__label">Fixed scope, fixed price</span>
@@ -657,7 +684,19 @@
               </details>
               <details>
                 <summary>Can you move our money?</summary>
-                <p class="faq__a">No. The Health Check is read-only. In later work, you approve every movement of money.</p>
+                <p class="faq__a">No. We build and test the payout system. Your team approves payouts, and your provider sends them.</p>
+              </details>
+              <details>
+                <summary>Can you build our ledger and wallets from scratch?</summary>
+                <p class="faq__a">Yes. We also fix ones you already have. Either way, reconciliation is part of the build.</p>
+              </details>
+              <details>
+                <summary>Can we start with one small job?</summary>
+                <p class="faq__a">Yes. A single automation starts at $1,500 and takes about a week.</p>
+              </details>
+              <details>
+                <summary>Why not use a payments platform?</summary>
+                <p class="faq__a">If one fits, we&rsquo;ll say so and help you connect it. We&rsquo;re a better fit when you have unusual providers, want to own the code, or don&rsquo;t have anyone to run a platform.</p>
               </details>
               <details>
                 <summary>Can we give you files instead of access?</summary>
@@ -742,7 +781,7 @@
 
     <footer class="site-foot">
       <div class="foot-in">
-        <p>&copy; <span data-year>2026</span> Constant Grid &middot; Reconciliation, settlements and payment security &middot; Working with companies in the US, UK and EU &middot; Invoices in USD, GBP or EUR</p>
+        <p>&copy; <span data-year>2026</span> Constant Grid &middot; Payouts, ledgers, reconciliation and payment automations &middot; Working with companies in the US, UK and EU &middot; Invoices in USD, GBP or EUR</p>
         <ul class="foot-links" role="list">
           <!-- Paused for now, not removed: accounting-firm positioning retired in favor of fintech reconciliation. Redirects to /services.
           <li><a href="accounting.html">Accounting</a></li>
@@ -766,8 +805,7 @@
 
     <script src="console.js" defer></script>
     <script src="vendor/signal-field.js" defer></script>
-    <script src="vendor/world-110m.js" defer></script>
-    <script src="vendor/globe.js" defer></script>
+    <script src="vendor/globe-grid.js" defer></script>
     <script src="graphics.js" defer></script>
     <script src="recon.js" defer></script>
   </body>

@@ -572,3 +572,78 @@
     transition: none;
   }
 }
+
+/* ---- the payment chain ------------------------------------------------------------------
+   Seven steps across one line, wrapping to as many lines as the screen allows.
+   The arrow between links is a pseudo-element on the link itself rather than a
+   separate node, so the list stays a plain ordered list for a screen reader. */
+
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.5rem 0;
+  margin: clamp(1.25rem, 3vw, 2rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chain__link {
+  position: relative;
+  margin-right: 1.7rem;
+  padding: 0.55rem 0.85rem;
+  background: var(--plate-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--paper);
+}
+
+.chain__link:last-child { margin-right: 0; }
+
+/* The arrow is placed outside the pill rather than inside its border, so the
+   list reads as linked steps and not as seven separate labels. */
+.chain__link:not(:last-child)::after {
+  content: "\2192";
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  width: 1.7rem;
+  transform: translateY(-50%);
+  text-align: center;
+  color: var(--slate-dim);
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+/* The last link is the one that closes the loop, so it carries the accent. */
+.chain__link--end {
+  background: var(--signal-wash);
+  border-color: var(--signal-edge);
+  color: var(--signal);
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .chain {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .chain__link {
+    margin: 0 0 1.4rem;
+  }
+
+  .chain__link:last-child { margin-bottom: 0; }
+
+  .chain__link:not(:last-child)::after {
+    content: "\2193";
+    left: 1rem;
+    top: 100%;
+    width: auto;
+    transform: none;
+  }
+}

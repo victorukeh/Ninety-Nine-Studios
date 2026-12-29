@@ -2191,79 +2191,34 @@ table.matrix .is-pick {
   gap: 0.9rem;
 }
 
-.globe {
-  position: relative;
+/* The grid globe: land drawn as small squares, the same shape as the 3x3 mark.
+   globe-grid.js reads these six variables through a probe element, so the
+   canvas tracks whichever theme is live without the script knowing about it. */
+.grid-globe {
+  --gg-accent: var(--signal);
+  --gg-land: var(--slate);
+  --gg-ink: var(--paper);
+  --gg-line: var(--line-strong);
+  --gg-paper: var(--ink);
+  --gg-break: var(--crit);
+
   width: 100%;
-  aspect-ratio: 1 / 1;
   max-width: 30rem;
   margin-inline: auto;
-  touch-action: none;
 }
 
-.globe__canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  cursor: grab;
-}
-
-.globe.is-dragging .globe__canvas {
-  cursor: grabbing;
-}
-
-.globe__hits {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-/* The drawn marker is the visible thing; this button exists so the globe can be
-   reached with a keyboard and announced by a screen reader. */
-.globe__hit {
-  position: absolute;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin: -1.25rem 0 0 -1.25rem;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  border-radius: 50%;
-  font-size: 0;
-  color: transparent;
-  cursor: pointer;
-  pointer-events: auto;
-}
-
-.globe__hit:focus-visible {
-  outline: 2px solid var(--signal);
-  outline-offset: 2px;
-}
-
-.globe__card {
-  padding: 0.85rem 1rem;
-  background: var(--plate-2);
-  border: 1px solid var(--line);
-  border-left: 2px solid var(--signal);
-  border-radius: var(--r);
-}
-
-.globe__card-name {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--paper);
-  margin: 0 0 0.3rem;
-}
-
-.globe__card-note {
-  margin: 0;
+/* The running commentary the canvas writes under itself: which payment is in
+   flight, and how it settled. */
+.grid-globe__note {
+  margin: 0.6rem 0 0;
+  min-height: 1.5rem;
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--slate);
+  text-align: center;
 }
+
+.grid-globe__note b { color: var(--paper); }
 
 .globe__hint {
   margin: 0;
