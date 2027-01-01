@@ -422,9 +422,15 @@ a { color: var(--signal); }
   height: clamp(96px, 14vw, 140px);
   border-radius: 999px;
   background: var(--rd-surface-2);
-  border: 1px solid var(--line);
-  /* The slot held a placeholder div before there was a photo; now it holds a
-     square portrait, and object-fit is what keeps the circle a circle. */
+  /* The ring is an inset outline, not a border. A 1px border on a circular
+     <img> makes Chrome paint the image a hair outside the border arc, so the
+     photo spills over the ring and the ring itself breaks into bright segments
+     at the cardinal points. An outline follows the same rounded box and paints
+     over the image, so the edge stays clean. (This file has no box-sizing
+     reset, which is what exposed that bug here in the first place.) */
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+  /* Square source, so object-fit is what keeps the circle a circle. */
   object-fit: cover;
 }
 .founder__text .lede { max-width: 56ch; }

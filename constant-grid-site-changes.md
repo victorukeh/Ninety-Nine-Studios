@@ -168,7 +168,7 @@ Push the other markets into the background, but don't delete them: occasional US
 
 ## 6. About / founder section (new)
 
-- [x] Add a short founder section with your **name, photo and background** (photo is a placeholder slot — swap in `images/victor-ukeh.jpg` when ready, see the comment above `.founder__photo` in index.html)
+- [x] Add a short founder section with your **name, photo and background** (photo is a placeholder slot — swap in `images/profile.jpg` when ready, see the comment above `.founder__photo` in index.html)
 - [x] Draft:
 
 > Constant Grid is led by Victor Ukeh, an engineer who built systems at Moniepoint handling millions of payments a month. That's the standard we bring to accounting firms: if something can fail, you'll know before it costs you.
